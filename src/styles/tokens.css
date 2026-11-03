@@ -1,0 +1,47 @@
+/*
+ * Ontwerptokens. Kleuren, typografie en maten zijn afgeleid van de huidige
+ * Indeed-desktopervaring. Pas hier aan om het hele prototype te herstijlen.
+ */
+:root {
+  --color-primary: #2557a7;
+  --color-primary-hover: #164081;
+  --color-primary-subtle: #eef1fe;
+  --color-text: #2d2d2d;
+  --color-text-secondary: #595959;
+  --color-text-muted: #767676;
+  --color-border: #e4e2e0;
+  --color-border-strong: #949494;
+  --color-surface: #ffffff;
+  --color-surface-muted: #f3f2f1;
+  --color-chip: #f3f2f1;
+  --color-pill: #f3f2f1;
+  --color-pill-hover: #e4e2e0;
+  --color-pill-active: #164081;
+  --color-new: #a9252b;
+  --color-urgent: #a9252b;
+  --color-rating: #2d2d2d;
+  --color-toast: #2d2d2d;
+  --color-focus: #2557a7;
+
+  --font-family: 'Noto Sans', 'Helvetica Neue', Helvetica, Arial, 'Liberation Sans', Roboto, sans-serif;
+  --font-size-xs: 0.75rem;
+  --font-size-sm: 0.875rem;
+  --font-size-md: 1rem;
+  --font-size-lg: 1.125rem;
+  --font-size-xl: 1.5rem;
+  --font-size-2xl: 1.75rem;
+
+  --radius-sm: 0.25rem;
+  --radius-md: 0.5rem;
+  --radius-lg: 0.75rem;
+  --radius-xl: 1rem;
+  --radius-pill: 999px;
+
+  --shadow-card-hover: 0 2px 8px rgba(0, 0, 0, 0.12);
+  --shadow-search: 0 2px 4px rgba(0, 0, 0, 0.08), 0 4px 12px rgba(0, 0, 0, 0.08);
+  --shadow-dropdown: 0 4px 16px rgba(0, 0, 0, 0.18);
+
+  --header-height: 4rem;
+  --content-max-width: 1200px;
+  --results-column-width: 28rem;
+}

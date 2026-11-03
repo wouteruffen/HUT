@@ -1,0 +1,29 @@
+.region {
+  position: fixed;
+  left: 1.5rem;
+  bottom: 1.5rem;
+  z-index: 100;
+}
+
+.toast {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  max-width: 26rem;
+  padding: 0.875rem 1rem;
+  color: #fff;
+  background: var(--color-toast);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-dropdown);
+  font-size: var(--font-size-sm);
+}
+
+.close {
+  margin-left: auto;
+  padding: 0 0.25rem;
+  color: #fff;
+  font-size: 1.25rem;
+  line-height: 1;
+  background: none;
+  border: 0;
+}

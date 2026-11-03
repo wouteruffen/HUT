@@ -1,0 +1,26 @@
+.bar {
+  padding: 1rem 0 0.75rem;
+}
+
+.list {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0;
+  list-style: none;
+}
+
+.clearAll {
+  height: 2.25rem;
+  padding: 0 0.5rem;
+  color: var(--color-primary);
+  font-size: var(--font-size-sm);
+  font-weight: 700;
+  background: none;
+  border: 0;
+}
+
+.clearAll:hover {
+  text-decoration: underline;
+}

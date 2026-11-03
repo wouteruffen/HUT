@@ -1,0 +1,35 @@
+.pagination {
+  margin-top: 1.5rem;
+}
+
+.list {
+  display: flex;
+  justify-content: center;
+  gap: 0.5rem;
+  padding: 0;
+  list-style: none;
+}
+
+.page,
+.arrow {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.5rem;
+  height: 2.5rem;
+  color: var(--color-text);
+  font-weight: 700;
+  text-decoration: none;
+  border-radius: var(--radius-md);
+}
+
+.page:hover,
+.arrow:hover {
+  background: var(--color-surface-muted);
+}
+
+.current,
+.current:hover {
+  color: #fff;
+  background: var(--color-text);
+}

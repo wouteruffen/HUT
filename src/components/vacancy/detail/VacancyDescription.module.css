@@ -1,0 +1,22 @@
+.text {
+  line-height: 1.6;
+}
+
+.text p,
+.text ul {
+  margin-bottom: 0.75rem;
+}
+
+.text h4 {
+  margin: 1.25rem 0 0.375rem;
+  font-size: var(--font-size-md);
+  font-weight: 700;
+}
+
+.text ul {
+  padding-left: 1.5rem;
+}
+
+.text p + ul {
+  margin-top: -0.5rem;
+}

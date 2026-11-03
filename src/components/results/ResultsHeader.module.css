@@ -1,0 +1,24 @@
+.header {
+  margin-bottom: 0.75rem;
+  font-size: var(--font-size-sm);
+}
+
+.sort {
+  color: var(--color-text);
+}
+
+.sortButton {
+  padding: 0;
+  color: var(--color-primary);
+  background: none;
+  border: 0;
+}
+
+.sortButton:hover {
+  text-decoration: underline;
+}
+
+.count {
+  margin-top: 0.25rem;
+  color: var(--color-text-secondary);
+}

@@ -1,0 +1,16 @@
+.tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  padding: 0.125rem 0.5rem;
+  color: var(--color-text-secondary);
+  font-size: var(--font-size-sm);
+  line-height: 1.5;
+  background: var(--color-chip);
+  border-radius: var(--radius-sm);
+}
+
+.strong {
+  color: var(--color-text);
+  font-weight: 700;
+}

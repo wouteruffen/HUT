@@ -1,0 +1,133 @@
+.card {
+  position: relative;
+  padding: 1rem 1rem 0.875rem;
+  background: var(--color-surface);
+  border: 1px solid #d4d2d0;
+  border-radius: var(--radius-md);
+  cursor: pointer;
+}
+
+.card:hover {
+  box-shadow: var(--shadow-card-hover);
+}
+
+.selected {
+  border-color: var(--color-primary-hover);
+  box-shadow: inset 0 0 0 1px var(--color-primary-hover);
+}
+
+.selected:hover {
+  box-shadow:
+    inset 0 0 0 1px var(--color-primary-hover),
+    var(--shadow-card-hover);
+}
+
+.top {
+  padding-right: 2.25rem;
+}
+
+.newLabel {
+  display: inline-block;
+  margin-bottom: 0.125rem;
+  color: var(--color-new);
+  font-size: var(--font-size-xs);
+  font-weight: 700;
+}
+
+.title {
+  font-size: var(--font-size-lg);
+  font-weight: 700;
+  line-height: 1.4;
+}
+
+.title a {
+  color: var(--color-text);
+  text-decoration: none;
+}
+
+.title a:hover {
+  text-decoration: underline;
+}
+
+.save {
+  position: absolute;
+  top: 0.75rem;
+  right: 0.75rem;
+  display: flex;
+  padding: 0.375rem;
+  color: var(--color-text-secondary);
+  background: none;
+  border: 0;
+  border-radius: var(--radius-md);
+}
+
+.save:hover {
+  color: var(--color-text);
+  background: var(--color-surface-muted);
+}
+
+.saveActive {
+  color: var(--color-primary);
+}
+
+.company {
+  margin-top: 0.125rem;
+  color: var(--color-text);
+}
+
+.location {
+  color: var(--color-text);
+}
+
+.tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-top: 0.5rem;
+}
+
+.tags:empty {
+  display: none;
+}
+
+.urgent,
+.easyApply {
+  display: flex;
+  align-items: center;
+  gap: 0.375rem;
+  margin-top: 0.5rem;
+  font-size: var(--font-size-sm);
+}
+
+.urgent {
+  color: var(--color-urgent);
+}
+
+.easyApply {
+  color: var(--color-text);
+}
+
+.easyApply svg {
+  color: var(--color-primary);
+}
+
+.urgent + .easyApply {
+  margin-top: 0.25rem;
+}
+
+.snippet {
+  margin-top: 0.625rem;
+  padding-left: 1.25rem;
+  color: var(--color-text-secondary);
+  font-size: var(--font-size-sm);
+}
+
+.snippet li + li {
+  margin-top: 0.125rem;
+}
+
+.footer {
+  margin-top: 0.625rem;
+  color: var(--color-text-muted);
+  font-size: var(--font-size-xs);
+}
