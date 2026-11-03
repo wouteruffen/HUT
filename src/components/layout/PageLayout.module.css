@@ -1,0 +1,26 @@
+.page {
+  position: relative;
+  min-height: 100vh;
+  overflow-x: clip;
+}
+
+/*
+ * Decoratieve cirkel uit de referentie: middelpunt ca. 320px van links en 156px boven
+ * de pagina, straal ca. 585px, met een verloop van bijna wit naar lichtblauw.
+ */
+.circle {
+  position: absolute;
+  top: -46.3rem;
+  left: -16.5rem;
+  z-index: 0;
+  width: 73.125rem;
+  height: 73.125rem;
+  border-radius: 50%;
+  background: linear-gradient(90deg, #f8faff 22%, #e5edff 51%, #dee8ff 70%, #dce6ff 97%);
+  pointer-events: none;
+}
+
+.main {
+  position: relative;
+  z-index: 1;
+}

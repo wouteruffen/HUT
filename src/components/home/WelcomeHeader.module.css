@@ -1,0 +1,37 @@
+.title {
+  font-size: var(--font-size-2xl);
+  font-weight: 700;
+  line-height: 1.33;
+  padding-top: 0.3125rem;
+}
+
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.625rem;
+  margin-top: 0.9375rem;
+  padding: 0;
+  list-style: none;
+}
+
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.375rem;
+  height: 2.125rem;
+  padding: 0 0.75rem;
+  color: var(--color-text);
+  font-size: var(--font-size-sm);
+  font-weight: 700;
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+}
+
+.chip:hover {
+  border-color: var(--color-border-strong);
+}
+
+.chipAction {
+  color: var(--color-badge-apply-text);
+}

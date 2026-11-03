@@ -6,8 +6,6 @@ interface SearchBarProps {
   initialQuery?: string;
   initialLocation?: string;
   onSearch: (query: string, location: string) => void;
-  /** 'large' op de startpagina, 'default' boven de zoekresultaten. */
-  size?: 'large' | 'default';
 }
 
 export const SEARCH_LABELS = {
@@ -22,7 +20,7 @@ export const SEARCH_LABELS = {
  * Zoekbalk met twee velden en één knop. Houdt eigen invoerstatus bij; geef een
  * `key` mee om de velden te resetten wanneer de zoekopdracht van buitenaf verandert.
  */
-export function SearchBar({ initialQuery = '', initialLocation = '', onSearch, size = 'default' }: SearchBarProps) {
+export function SearchBar({ initialQuery = '', initialLocation = '', onSearch }: SearchBarProps) {
   const [query, setQuery] = useState(initialQuery);
   const [location, setLocation] = useState(initialLocation);
 
@@ -32,7 +30,7 @@ export function SearchBar({ initialQuery = '', initialLocation = '', onSearch, s
   };
 
   return (
-    <form role="search" className={`${styles.bar} ${size === 'large' ? styles.large : ''}`} onSubmit={submit}>
+    <form role="search" className={styles.bar} onSubmit={submit}>
       <SearchField
         icon="search"
         label={SEARCH_LABELS.queryLabel}
@@ -43,7 +41,7 @@ export function SearchBar({ initialQuery = '', initialLocation = '', onSearch, s
       />
       <span className={styles.divider} aria-hidden="true" />
       <SearchField
-        icon="location"
+        icon="locationOutline"
         label={SEARCH_LABELS.locationLabel}
         placeholder={SEARCH_LABELS.locationPlaceholder}
         value={location}
@@ -73,7 +71,7 @@ function SearchField({ icon, label, placeholder, value, onChange, clearLabel }: 
       <label htmlFor={id} className="visually-hidden">
         {label}
       </label>
-      <Icon name={icon} size={22} className={styles.fieldIcon} />
+      <Icon name={icon} size={24} className={styles.fieldIcon} />
       <input
         id={id}
         type="text"

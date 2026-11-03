@@ -12,9 +12,18 @@ npm test           # search/filter/URL-state tests
 npm run build      # type check + production build
 ```
 
+## Page states
+
+- **Signed-in homepage** (`/`): "Welkom, Wouter", preference chips and *Vacatures voor jou* next to the detail
+  pane, aligned with the supplied Indeed screenshot. The signed-in look uses static demo data
+  (`src/data/demoUser.ts`); there is no real login.
+- **Search results** (`/jobs`) and **vacancy page** (`/viewjob`): fully functional, restyled with the same
+  components. See [docs/visual-alignment.md](docs/visual-alignment.md) for the method, measurements,
+  remaining differences and the screenshots still needed.
+
 ## Implemented flow
 
-1. **Search** – home page (`/`) or the search bar above the results: *Wat* (functie, trefwoorden of bedrijf) and
+1. **Search** – home page (`/`, location prefilled with the demo postcode 9712VG) or the search bar above the results: *Wat* (functie, trefwoorden of bedrijf) and
    *Waar* (plaats, provincie of ‘op afstand’).
 2. **Browse results** (`/jobs`) – vacancy cards, sort by *relevantie* / *datum*, 15 results per page with pagination.
 3. **Filters** – *Op afstand, Salarisindicatie, Afstand, Type dienstverband, Locatie, Bedrijf, Ervaringsniveau,
@@ -30,16 +39,18 @@ npm run build      # type check + production build
 
 | What | Where |
 | --- | --- |
-| Test data (55 vacancies) | `src/data/vacancies.ts`, places + coordinates in `src/data/locations.ts` |
+| Test data (67 vacancies; 12 in the Groningen region for the homepage feed) | `src/data/vacancies.ts`, places + coordinates in `src/data/locations.ts` |
 | Filters: order, labels, options, URL params, single/multi-select | `src/config/filters.ts` |
 | Page size, split-view breakpoint, location keywords | `src/config/search.ts` |
 | Search, location radius, filter and count logic | `src/lib/search.ts` (pure functions, tested) |
 | URL ⇄ state, navigation rules (e.g. new search clears filters) | `src/lib/searchState.ts` |
-| Colours, typography, spacing | `src/styles/tokens.css` |
+| Colours, typography, spacing, layout widths | `src/styles/tokens.css` (measured values) |
+| Demo user, personalised feed | `src/data/demoUser.ts`; badges, insights, travel time in `src/lib/vacancy.ts` |
+| Homepage | `src/pages/HomePage.tsx`, `src/components/home/` |
 | Vacancy card | `src/components/vacancy/VacancyCard.tsx` |
 | Detail information hierarchy (section order) | `src/components/vacancy/detail/VacancyDetail.tsx` + one component per section |
 | Filter bar / filter button + dropdown | `src/components/filters/` |
-| Header, footer, navigation | `src/components/layout/` |
+| Header, footer, navigation, two-column layout | `src/components/layout/` |
 | Results header, list, pagination, empty states, detail pane | `src/components/results/` |
 | Dutch formatting (salary, dates, location line) | `src/lib/format.ts`, `src/lib/labels.ts` |
 
@@ -48,13 +59,13 @@ Components get their data through props, so they can be swapped or restyled inde
 
 ## Simplified or incomplete functionality
 
-**Reference material.** No screenshots were available when this version was built, so layout, labels and
-interactions are based on the Indeed NL desktop site as I know it, not on the supplied screenshots. Expect to
-adjust labels, filter order and spacing once the screenshots have been compared (mostly in
-`config/filters.ts`, `styles/tokens.css` and the component CSS).
+**Reference material.** The homepage has been aligned with an Indeed screenshot (branch `visual-alignment`).
+Search results, filters and the vacancy page have no reference yet; their labels, filter order and filter
+styling still come from the first version (see the list of screenshots needed in `docs/visual-alignment.md`).
 
-**Not functional (shows a message *“Deze functie is niet beschikbaar in dit prototype.”*):** sign-in, employer
-links, *Bedrijfsreviews*, *Salarissen zoeken*, company pages, *Vacature rapporteren*, footer links.
+**Not functional (shows a message *“Deze functie is niet beschikbaar in dit prototype.”*):** sign-in (always
+signed in as the demo user), header account icons, employer link, *Bedrijfsreviews*, *Salarischeck*, company pages,
+*Niet geïnteresseerd*, *Delen*, *Reistijd toevoegen*, the salary preference chip, *Vacature rapporteren*, footer links.
 *Solliciteren* shows a message instead of an application flow.
 
 **Simplified behaviour**
@@ -62,7 +73,8 @@ links, *Bedrijfsreviews*, *Salarissen zoeken*, company pages, *Vacature rapporte
   (case- and accent-insensitive, substring match). Relevance = weighted hits (title > keywords > company > text).
   No spelling correction, phrase search or boolean operators.
 - No autocomplete in the *Wat*/*Waar* fields and no recent searches.
-- Location: 22 places plus provinces, matched by name, alias (e.g. *Den Bosch*) or unique prefix. No postcodes.
+- Location: 26 places plus provinces, matched by name, alias (e.g. *Den Bosch*), unique prefix or postcode
+  (only the first two digits are used, e.g. 9712VG → Groningen).
   Distance is straight-line between city centres. Fully remote vacancies have no place and only appear when the
   location is empty or ‘op afstand’.
 - Filters are single-select per filter (as on Indeed); the code also supports multi-select (`selection: 'multi'`).
@@ -73,6 +85,10 @@ links, *Bedrijfsreviews*, *Salarissen zoeken*, company pages, *Vacature rapporte
 - A new search clears all filters (assumed Indeed behaviour – verify against the screenshots).
 - Saving a vacancy (bookmark) only lasts for the current browser tab (sessionStorage); there is no
   *Mijn vacatures* page.
-- Not built: “Niet geïnteresseerd”/hide vacancy menu, job alerts, similar vacancies, salary insights, company
+- Travel times are estimated from straight-line distance to the demo user's home (Groningen); "Reageert vaak
+  binnen …", hires and *Advertentie* are fixed per vacancy in the test data.
+- *Vacatures voor jou* is a fixed list, not a recommendation algorithm.
+- Not built: hiding a vacancy via “Niet geïnteresseerd”, company banner images on cards, job alerts, similar vacancies, salary insights, company
   ratings/reviews beyond the number shown, the profile match block (“Zo sluiten de vacaturegegevens aan…”).
-- The logo is a plain text placeholder, not the Indeed logo; the footer states that the vacancies are fictional.
+- Figtree (bundled, no external requests) stands in for Indeed Sans.
+- The logo is a text placeholder, not the Indeed logo; the footer states that the vacancies are fictional.

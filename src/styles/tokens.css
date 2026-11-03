@@ -1,47 +1,74 @@
 /*
- * Ontwerptokens. Kleuren, typografie en maten zijn afgeleid van de huidige
- * Indeed-desktopervaring. Pas hier aan om het hele prototype te herstijlen.
+ * Ontwerptokens, afgestemd op de Indeed-referentie (ingelogde startpagina, 2026).
+ * Kleuren zijn gemeten in de referentiescreenshot; maten zijn omgerekend naar CSS-pixels
+ * (referentie ≈ 2490 CSS px breed, 100% zoom). Zie docs/visual-alignment.md.
  */
 :root {
-  --color-primary: #2557a7;
-  --color-primary-hover: #164081;
-  --color-primary-subtle: #eef1fe;
+  /* Merk en acties */
+  --color-primary: #004fcb;
+  --color-primary-hover: #003fa3;
+  --color-link: #2557a7;
+  --color-logo: #003a9b;
+  --color-selected: #2557a7;
+
+  /* Tekst */
   --color-text: #2d2d2d;
   --color-text-secondary: #595959;
   --color-text-muted: #767676;
-  --color-border: #e4e2e0;
-  --color-border-strong: #949494;
+
+  /* Vlakken en lijnen */
+  --color-page: #f7f6f5;
   --color-surface: #ffffff;
   --color-surface-muted: #f3f2f1;
+  --color-border: #e4e2e0;
+  --color-border-card: #d4d2d0;
+  --color-border-strong: #949494;
+  --color-border-hover: #2d2d2d;
+  --color-header-border: #efeeec;
+  --color-hero: #e8efff;
+
+  /* Badges en chips */
   --color-chip: #f3f2f1;
-  --color-pill: #f3f2f1;
-  --color-pill-hover: #e4e2e0;
-  --color-pill-active: #164081;
-  --color-new: #a9252b;
-  --color-urgent: #a9252b;
-  --color-rating: #2d2d2d;
+  --color-chip-text: #595959;
+  --color-badge-apply-bg: #ecf2ff;
+  --color-badge-apply-text: #1f5bd1;
+  --color-badge-new-bg: #fceef4;
+  --color-badge-new-text: #b0245e;
+  --color-badge-response-bg: #f2f1fe;
+  --color-badge-response-text: #6a4dc5;
+  --color-match-bg: #e4f7e6;
+  --color-match-text: #1f6b37;
+
+  /* Filters (zoekresultaten; nog niet geverifieerd met een referentie) */
+  --color-pill: #ffffff;
+  --color-pill-hover: #f3f2f1;
+  --color-pill-active: #2557a7;
+
   --color-toast: #2d2d2d;
   --color-focus: #2557a7;
 
-  --font-family: 'Noto Sans', 'Helvetica Neue', Helvetica, Arial, 'Liberation Sans', Roboto, sans-serif;
-  --font-size-xs: 0.75rem;
-  --font-size-sm: 0.875rem;
-  --font-size-md: 1rem;
-  --font-size-lg: 1.125rem;
-  --font-size-xl: 1.5rem;
-  --font-size-2xl: 1.75rem;
+  /* Typografie: Figtree benadert Indeed Sans qua breedte en vorm. */
+  --font-family: 'Figtree', 'Helvetica Neue', Helvetica, Arial, sans-serif;
+  --font-size-xs: 0.75rem;   /* 12px: chips, badges, 'Advertentie' */
+  --font-size-sm: 0.875rem;  /* 14px: meta, navigatie */
+  --font-size-md: 1rem;      /* 16px: vacaturetekst, zoekvelden */
+  --font-size-lg: 1.125rem;  /* 18px: kaarttitel */
+  --font-size-xl: 1.25rem;   /* 20px: sectiekoppen */
+  --font-size-2xl: 1.5rem;   /* 24px: welkom, vacaturetitel */
 
-  --radius-sm: 0.25rem;
+  --radius-sm: 0.375rem;
   --radius-md: 0.5rem;
   --radius-lg: 0.75rem;
-  --radius-xl: 1rem;
   --radius-pill: 999px;
 
-  --shadow-card-hover: 0 2px 8px rgba(0, 0, 0, 0.12);
-  --shadow-search: 0 2px 4px rgba(0, 0, 0, 0.08), 0 4px 12px rgba(0, 0, 0, 0.08);
   --shadow-dropdown: 0 4px 16px rgba(0, 0, 0, 0.18);
+  --shadow-search: 0 2px 3px rgba(0, 0, 0, 0.12);
 
-  --header-height: 4rem;
-  --content-max-width: 1200px;
-  --results-column-width: 28rem;
+  /* Layout (gemeten op de referentie) */
+  --header-height: 4.375rem;  /* 70px */
+  --content-max-width: 85.125rem; /* 1362px */
+  --list-column-width: 30.0625rem; /* 481px */
+  --column-gap: 1.625rem; /* 26px */
+  --card-gap: 0.75rem;
+  --search-width: 50.875rem; /* 814px */
 }

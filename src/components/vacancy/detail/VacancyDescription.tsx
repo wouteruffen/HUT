@@ -9,9 +9,14 @@ import styles from './VacancyDescription.module.css';
  * blok met gestructureerde gegevens dat Indeed onder vacatures toont.
  */
 export function VacancyDescription({ vacancy }: { vacancy: Vacancy }) {
+  const [minHours, maxHours] = vacancy.hours;
   return (
     <DetailSection title="Volledige vacaturetekst">
       <div className={styles.text}>
+        <p className={styles.strong}>{vacancy.title}</p>
+        <p>
+          {minHours === maxHours ? minHours : `${minHours}-${maxHours}`} uur {vacancy.city ?? 'op afstand'}
+        </p>
         <p>{vacancy.intro}</p>
 
         <h4>Wat ga je doen?</h4>

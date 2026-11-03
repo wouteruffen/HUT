@@ -1,7 +1,7 @@
 import { useEffect } from 'react';
 import { Link, useNavigate, useSearchParams } from 'react-router-dom';
 import { VACANCIES } from '../data/vacancies';
-import { parseSearchState, resultsUrl, withQuery, withSelected } from '../lib/searchState';
+import { ROUTES, parseSearchState, resultsUrl, withQuery, withSelected } from '../lib/searchState';
 import { useVacancyActions } from '../hooks/useVacancyActions';
 import { useDocumentTitle } from '../hooks/useDocumentTitle';
 import { PageLayout } from '../components/layout/PageLayout';
@@ -19,7 +19,12 @@ export function VacancyPage() {
   const id = params.get('jk') ?? '';
   const searchState = parseSearchState(params);
   const vacancy = VACANCIES.find((v) => v.id === id);
-  const backHref = resultsUrl(withSelected(searchState, vacancy?.id));
+  // Geopend vanaf de startpagina (src=home) of vanuit de zoekresultaten.
+  const fromHome = params.get('src') === 'home';
+  const backHref = fromHome
+    ? `${ROUTES.home}${vacancy ? `?vjk=${encodeURIComponent(vacancy.id)}` : ''}`
+    : resultsUrl(withSelected(searchState, vacancy?.id));
+  const backLabel = fromHome ? 'Terug naar Vacatures voor jou' : 'Terug naar zoekresultaten';
 
   useDocumentTitle(vacancy ? `${vacancy.title} - ${vacancy.company}` : 'Vacature niet gevonden');
   useEffect(() => {
@@ -42,7 +47,7 @@ export function VacancyPage() {
       <div className={styles.container}>
         <Link to={backHref} className={styles.back}>
           <Icon name="arrowBack" size={20} />
-          Terug naar zoekresultaten
+          {backLabel}
         </Link>
 
         {vacancy ? (

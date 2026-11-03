@@ -1,9 +1,8 @@
 import { Link } from 'react-router-dom';
 import type { Vacancy } from '../../../types/vacancy';
-import { formatLocation, formatSalary } from '../../../lib/format';
+import { formatPlaceAndWorkplace, formatSalary } from '../../../lib/format';
 import { JOB_TYPE_LABELS } from '../../../lib/labels';
 import { Icon } from '../../common/Icon';
-import { CompanyName } from '../CompanyName';
 import styles from './VacancyHeader.module.css';
 
 interface VacancyHeaderProps {
@@ -15,6 +14,8 @@ interface VacancyHeaderProps {
   saved: boolean;
   onApply: () => void;
   onToggleSave: () => void;
+  onNotInterested: () => void;
+  onShare: () => void;
   onCompanyClick: () => void;
 }
 
@@ -25,6 +26,8 @@ export function VacancyHeader({
   saved,
   onApply,
   onToggleSave,
+  onNotInterested,
+  onShare,
   onCompanyClick,
 }: VacancyHeaderProps) {
   const Heading = headingLevel === 1 ? 'h1' : 'h2';
@@ -41,22 +44,22 @@ export function VacancyHeader({
         {titleHref ? (
           <Link to={titleHref} className={styles.titleLink} title="Vacature op een eigen pagina openen">
             {vacancy.title}
-            <Icon name="external" size={18} className={styles.titleIcon} />
           </Link>
         ) : (
           vacancy.title
         )}
       </Heading>
-      <div className={styles.company}>
-        <CompanyName name={vacancy.company} rating={vacancy.companyRating} asLink onClick={onCompanyClick} />
-      </div>
-      <div className={styles.location}>{formatLocation(vacancy)}</div>
-      <div className={styles.salary}>{salaryAndType}</div>
+      <button type="button" className={styles.company} onClick={onCompanyClick}>
+        {vacancy.company}
+        <Icon name="external" size={14} />
+      </button>
+      <div className={styles.meta}>{formatPlaceAndWorkplace(vacancy)}</div>
+      <div className={styles.meta}>{salaryAndType}</div>
 
       <div className={styles.actions}>
         <button type="button" className={styles.apply} onClick={onApply}>
           {vacancy.easyApply ? (
-            'Nu solliciteren'
+            'Snelsollicitatie'
           ) : (
             <>
               Solliciteren op bedrijfswebsite
@@ -66,12 +69,19 @@ export function VacancyHeader({
         </button>
         <button
           type="button"
-          className={`${styles.save} ${saved ? styles.saveActive : ''}`}
+          className={`${styles.iconButton} ${saved ? styles.iconButtonActive : ''}`}
           aria-pressed={saved}
-          aria-label={saved ? 'Vacature verwijderen uit opgeslagen vacatures' : 'Vacature opslaan'}
+          aria-label={saved ? 'Vacature verwijderen uit Mijn vacatures' : 'Vacature opslaan'}
+          title={saved ? 'Opgeslagen' : 'Opslaan'}
           onClick={onToggleSave}
         >
-          <Icon name={saved ? 'bookmarkFilled' : 'bookmark'} size={22} />
+          <Icon name={saved ? "bookmarkSolid" : "bookmarkOutline"} size={24} />
+        </button>
+        <button type="button" className={styles.iconButton} aria-label="Niet geïnteresseerd" title="Niet geïnteresseerd" onClick={onNotInterested}>
+          <Icon name="thumbDown" size={22} />
+        </button>
+        <button type="button" className={styles.iconButton} aria-label="Vacature delen" title="Delen" onClick={onShare}>
+          <Icon name="share" size={22} />
         </button>
       </div>
     </div>

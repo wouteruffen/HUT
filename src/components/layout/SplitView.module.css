@@ -1,0 +1,14 @@
+.layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--column-gap);
+  align-items: start;
+}
+
+.split {
+  grid-template-columns: var(--list-column-width) minmax(0, 1fr);
+}
+
+.list {
+  min-width: 0;
+}

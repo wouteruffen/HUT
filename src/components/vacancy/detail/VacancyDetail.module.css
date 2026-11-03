@@ -2,39 +2,15 @@
   background: var(--color-surface);
 }
 
-.header {
-  background: var(--color-surface);
-}
-
-.body {
-  padding: 0 1.5rem 1.5rem;
-}
-
-/* In het paneel blijft de kop met de sollicitatieknop zichtbaar tijdens het scrollen. */
-.pane .header {
-  position: sticky;
-  top: 0;
-  z-index: 1;
-  box-shadow: 0 1px 0 var(--color-border), 0 4px 6px -4px rgba(0, 0, 0, 0.15);
-}
-
-.pane .body > section:first-child {
-  border-top: 0;
-}
-
-.page .header > * {
-  padding-left: 0;
-  padding-right: 0;
-}
-
-.page .body {
-  padding-left: 0;
-  padding-right: 0;
+.page {
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
 }
 
 .report {
-  padding-top: 1.25rem;
-  border-top: 1px solid var(--color-border);
+  padding: 1.25rem 1rem 1.5rem;
+  border-top: 0.375rem solid var(--color-page);
 }
 
 .reportButton {
@@ -43,13 +19,13 @@
   gap: 0.5rem;
   height: 2.5rem;
   padding: 0 1rem;
-  font-weight: 700;
   font-size: var(--font-size-sm);
+  font-weight: 700;
   background: var(--color-surface-muted);
   border: 0;
   border-radius: var(--radius-md);
 }
 
 .reportButton:hover {
-  background: var(--color-pill-hover);
+  background: var(--color-border);
 }

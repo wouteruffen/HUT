@@ -14,7 +14,7 @@
   font-weight: 700;
   white-space: nowrap;
   background: var(--color-pill);
-  border: 1px solid transparent;
+  border: 1px solid var(--color-border-card);
   border-radius: var(--radius-md);
 }
 
@@ -30,6 +30,7 @@
 .pillActive:hover {
   color: #fff;
   background: var(--color-pill-active);
+  border-color: var(--color-pill-active);
 }
 
 .pillLabel {

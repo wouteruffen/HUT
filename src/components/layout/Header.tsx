@@ -1,6 +1,8 @@
 import { Link, useLocation } from 'react-router-dom';
 import { NOT_AVAILABLE_MESSAGE, useToast } from '../../context/ToastContext';
 import { ROUTES } from '../../lib/searchState';
+import { Icon, type IconName } from '../common/Icon';
+import { Logo } from './Logo';
 import styles from './Header.module.css';
 
 interface NavItem {
@@ -11,9 +13,17 @@ interface NavItem {
 }
 
 const NAV_ITEMS: NavItem[] = [
-  { label: 'Home', to: ROUTES.home, activeOn: [ROUTES.home, ROUTES.results, ROUTES.vacancy] },
+  { label: 'Startpagina', to: ROUTES.home, activeOn: [ROUTES.home, ROUTES.results, ROUTES.vacancy] },
   { label: 'Bedrijfsreviews' },
-  { label: 'Salarissen zoeken' },
+  { label: 'Salarischeck' },
+];
+
+/** Accountmenu van de ingelogde (demo)gebruiker. */
+const ACCOUNT_ITEMS: { icon: IconName; label: string }[] = [
+  { icon: 'bookmarkSolid', label: 'Mijn vacatures' },
+  { icon: 'chat', label: 'Berichten' },
+  { icon: 'bell', label: 'Meldingen' },
+  { icon: 'person', label: 'Profiel' },
 ];
 
 export function Header() {
@@ -24,8 +34,8 @@ export function Header() {
   return (
     <header className={styles.header}>
       <div className={styles.inner}>
-        <Link to={ROUTES.home} className={styles.logo} aria-label="Indeed – naar de startpagina">
-          indeed
+        <Link to={ROUTES.home} className={styles.logoLink} aria-label="Indeed – naar de startpagina">
+          <Logo />
         </Link>
 
         <nav aria-label="Hoofdmenu" className={styles.nav}>
@@ -51,12 +61,18 @@ export function Header() {
         </nav>
 
         <div className={styles.actions}>
-          <button type="button" className={styles.signIn} onClick={notAvailable}>
-            Inloggen
-          </button>
+          <ul className={styles.account}>
+            {ACCOUNT_ITEMS.map((item) => (
+              <li key={item.label}>
+                <button type="button" className={styles.iconButton} aria-label={item.label} title={item.label} onClick={notAvailable}>
+                  <Icon name={item.icon} size={24} />
+                </button>
+              </li>
+            ))}
+          </ul>
           <span className={styles.divider} aria-hidden="true" />
           <button type="button" className={styles.employers} onClick={notAvailable}>
-            Werkgevers / Vacature plaatsen
+            Werkgevers / Plaats vacature
           </button>
         </div>
       </div>

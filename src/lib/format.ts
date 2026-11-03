@@ -38,6 +38,28 @@ export function formatLocation(v: Pick<Vacancy, 'city' | 'workplace'>): string {
   return `${WORKPLACE_LABELS[v.workplace]} in ${v.city}`;
 }
 
+/** "€ 700 / mnd" */
+export function formatMonthlyShort(amount: number): string {
+  return `${formatEuro(amount)} / mnd`;
+}
+
+/** "15 min. - Groningen" (kaart) */
+export function formatTravel(minutes: number, place: string): string {
+  return `${minutes} min. - ${place}`;
+}
+
+/** "Groningen • Hybride werken" (detailkop) */
+export function formatPlaceAndWorkplace(v: Pick<Vacancy, 'city' | 'workplace'>): string {
+  if (!v.city) return WORKPLACE_LABELS['op-afstand'];
+  if (v.workplace === 'op-locatie') return v.city;
+  return `${v.city} • ${WORKPLACE_LABELS[v.workplace]}`;
+}
+
+/** "32 tot 40" */
+export function formatHoursRange([min, max]: [number, number]): string {
+  return min === max ? `${min}` : `${min} tot ${max}`;
+}
+
 export function formatPosted(daysAgo: number): string {
   if (daysAgo <= 0) return 'Vandaag geplaatst';
   if (daysAgo === 1) return '1 dag geleden geplaatst';

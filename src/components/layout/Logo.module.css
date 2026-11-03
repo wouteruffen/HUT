@@ -1,0 +1,18 @@
+.logo {
+  position: relative;
+  display: inline-block;
+  padding-top: 0.25rem;
+  color: var(--color-logo);
+  font-size: 2.1875rem;
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: -0.045em;
+}
+
+.arc {
+  position: absolute;
+  top: -0.125rem;
+  left: -0.3125rem;
+  width: 1.125rem;
+  height: auto;
+}

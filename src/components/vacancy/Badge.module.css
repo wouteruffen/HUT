@@ -1,0 +1,25 @@
+.badge {
+  display: inline-flex;
+  align-items: center;
+  height: 1.5rem;
+  padding: 0 0.5rem;
+  font-size: var(--font-size-xs);
+  font-weight: 700;
+  white-space: nowrap;
+  border-radius: var(--radius-sm);
+}
+
+.apply {
+  color: var(--color-badge-apply-text);
+  background: var(--color-badge-apply-bg);
+}
+
+.new {
+  color: var(--color-badge-new-text);
+  background: var(--color-badge-new-bg);
+}
+
+.response {
+  color: var(--color-badge-response-text);
+  background: var(--color-badge-response-bg);
+}

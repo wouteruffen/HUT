@@ -1,5 +1,5 @@
 import type { Vacancy } from '../types/vacancy';
-import { CITIES, PROVINCES, distanceKm, getCity, type City } from '../data/locations';
+import { CITIES, PROVINCES, cityForPostcode, distanceKm, getCity, type City } from '../data/locations';
 import { FILTERS, FILTER_IDS, RADIUS, type FilterId } from '../config/filters';
 import { ANYWHERE_LOCATION_TERMS, REMOTE_LOCATION_TERMS } from '../config/search';
 import { EXPERIENCE_LABELS, JOB_TYPE_LABELS, WORKPLACE_LABELS } from './labels';
@@ -52,6 +52,9 @@ export function resolveLocation(input: string): ResolvedLocation {
     (c) => normalize(c.name) === value || c.aliases?.some((a) => normalize(a) === value),
   );
   if (exact) return { kind: 'city', city: exact };
+
+  const byPostcode = cityForPostcode(input);
+  if (byPostcode) return { kind: 'city', city: byPostcode };
 
   const province = PROVINCES.find((p) => normalize(p) === value);
   if (province) return { kind: 'province', province };

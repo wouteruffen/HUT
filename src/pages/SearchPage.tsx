@@ -4,7 +4,7 @@ import type { Vacancy } from '../types/vacancy';
 import { VACANCIES } from '../data/vacancies';
 import { FILTER_BAR_ORDER, RADIUS } from '../config/filters';
 import { PAGE_SIZE, SPLIT_VIEW_MEDIA_QUERY } from '../config/search';
-import { computeFacets, searchVacancies, tokenize } from '../lib/search';
+import { computeFacets, searchVacancies } from '../lib/search';
 import {
   resultsUrl,
   vacancyUrl,
@@ -29,6 +29,7 @@ import { ResultsList } from '../components/results/ResultsList';
 import { Pagination } from '../components/results/Pagination';
 import { EmptyState, type EmptyStateKind } from '../components/results/EmptyState';
 import { VacancyPane } from '../components/results/VacancyPane';
+import { SplitView } from '../components/layout/SplitView';
 import { VacancyDetail } from '../components/vacancy/detail/VacancyDetail';
 import styles from './SearchPage.module.css';
 
@@ -40,7 +41,6 @@ export function SearchPage() {
 
   const { results, base, location } = useMemo(() => searchVacancies(VACANCIES, state), [state]);
   const facets = useMemo(() => computeFacets(VACANCIES, state, base), [state, base]);
-  const highlightTerms = useMemo(() => tokenize(state.query), [state.query]);
 
   const pageCount = Math.max(1, Math.ceil(results.length / PAGE_SIZE));
   const page = Math.min(state.page, pageCount);
@@ -102,8 +102,9 @@ export function SearchPage() {
           onClearAll={clearAllFilters}
         />
 
-        <div className={`${styles.layout} ${splitView ? styles.split : ''}`}>
-          <section className={styles.results} aria-label="Vacatures">
+        <SplitView
+          list={
+          <section aria-label="Vacatures">
             <ResultsHeader
               query={state.query}
               location={state.location}
@@ -122,12 +123,13 @@ export function SearchPage() {
               <>
                 <ResultsList
                   vacancies={pageItems}
+                  label="Zoekresultaten"
                   selectedId={splitView ? selected?.id : undefined}
-                  highlightTerms={highlightTerms}
                   getHref={(v) => vacancyUrl(state, v.id)}
                   isSaved={actions.isSaved}
                   onActivate={activate}
                   onToggleSave={actions.toggleSave}
+                  onNotInterested={actions.notAvailable}
                 />
                 <Pagination
                   page={page}
@@ -137,21 +139,23 @@ export function SearchPage() {
               </>
             )}
           </section>
-
-          {splitView && selected && (
-            <VacancyPane vacancyId={selected.id}>
-              <VacancyDetail
-                vacancy={selected}
-                variant="pane"
-                titleHref={vacancyUrl(state, selected.id)}
-                saved={actions.isSaved(selected.id)}
-                onApply={actions.apply}
-                onToggleSave={actions.toggleSave}
-                onNotAvailable={actions.notAvailable}
-              />
-            </VacancyPane>
-          )}
-        </div>
+          }
+          pane={
+            splitView && selected ? (
+              <VacancyPane vacancyId={selected.id}>
+                <VacancyDetail
+                  vacancy={selected}
+                  variant="pane"
+                  titleHref={vacancyUrl(state, selected.id)}
+                  saved={actions.isSaved(selected.id)}
+                  onApply={actions.apply}
+                  onToggleSave={actions.toggleSave}
+                  onNotAvailable={actions.notAvailable}
+                />
+              </VacancyPane>
+            ) : undefined
+          }
+        />
       </div>
     </PageLayout>
   );

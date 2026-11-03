@@ -42,6 +42,12 @@ export interface Vacancy {
   postedDaysAgo: number;
   easyApply: boolean;
   urgent?: boolean;
+  /** Werkgever reageert doorgaans binnen dit aantal dagen ("Reageert vaak binnen 1 dag"). */
+  respondsWithinDays?: number;
+  /** Aantal mensen dat in de afgelopen 30 dagen via Indeed is aangenomen. */
+  hiresLast30Days?: number;
+  /** Gesponsorde vacature: toont "Advertentie" op de kaart. */
+  sponsored?: boolean;
   intro: string;
   tasks: string[];
   profile: string[];

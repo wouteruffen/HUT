@@ -1,3 +1,4 @@
+/* Het hele paneel scrolt (inclusief kop), zoals in de referentie. */
 .pane {
   position: sticky;
   top: 1rem;
@@ -6,8 +7,9 @@
 }
 
 .scroll {
-  max-height: calc(100vh - 2rem);
+  height: calc(100vh - 2rem);
   overflow-y: auto;
-  border: 1px solid #d4d2d0;
-  border-radius: var(--radius-md);
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
 }
