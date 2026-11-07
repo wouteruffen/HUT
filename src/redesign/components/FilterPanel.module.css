@@ -281,3 +281,18 @@
     grid-template-columns: minmax(0, 1fr);
   }
 }
+
+.exclude {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-top: 0.625rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.exclude input {
+  width: 1.125rem;
+  height: 1.125rem;
+  accent-color: var(--color-primary);
+}

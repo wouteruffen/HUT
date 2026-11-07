@@ -193,8 +193,8 @@ const reset = { page: 1, selectedId: undefined } as const;
 
 /** Nieuwe zoekopdracht. Praktische filters en richting blijven staan; de gebruiker ziet en beheert ze zelf. */
 export function withQuery(state: RedesignState, query: string, location: string): RedesignState {
-  const locationChanged = location !== state.location;
-  return { ...state, query, location, radius: locationChanged ? R_RADIUS.defaultKm : state.radius, ...reset };
+  // Afstand en alle andere voorkeuren blijven staan, ook als de locatie verandert.
+  return { ...state, query, location, ...reset };
 }
 
 export function withLocation(state: RedesignState, location: string): RedesignState {

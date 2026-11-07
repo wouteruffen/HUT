@@ -597,3 +597,9 @@
     width: 100%;
   }
 }
+
+.disclaimer {
+  margin-top: 0.5rem;
+  color: var(--color-text-secondary);
+  font-size: var(--font-size-sm);
+}

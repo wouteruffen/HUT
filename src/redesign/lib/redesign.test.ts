@@ -12,6 +12,7 @@ import {
   describeChanges,
   recoveryActions,
   searchRedesign,
+  alternativeTerms,
 } from './search';
 import {
   EMPTY_STATE,
@@ -260,9 +261,25 @@ describe('URL-status', () => {
     expect(parseExploreState(serializeExploreState(e))).toEqual({ ...e, prefs: { ...e.prefs, education: undefined } });
   });
 
-  it('reset de afstand bij een nieuwe locatie en behoudt filters bij een nieuwe zoekterm', () => {
+  it('behoudt afstand en filters bij een nieuwe locatie of zoekterm', () => {
     const s = withFilterToggled(state({ location: 'Utrecht', radius: 50 }), 'contract', 'vast');
-    expect(withLocation(s, 'Groningen').radius).toBe(25);
+    expect(withLocation(s, 'Groningen')).toMatchObject({ radius: 50, filters: { contract: ['vast'] } });
     expect(withQuery(s, 'kok', 'Utrecht')).toMatchObject({ radius: 50, filters: { contract: ['vast'] } });
+  });
+
+  it('sluit stages uit zonder andere dienstverbanden te raken', () => {
+    const s = withFilterToggled(state({}), 'internship', 'uitsluiten');
+    const r = searchRedesign(VACANCIES, s).results;
+    expect(r.length).toBeGreaterThan(0);
+    expect(r.every((v) => !v.jobTypes.includes('stage'))).toBe(true);
+  });
+
+  it('biedt alternatieve zoektermen aan zonder de zoekopdracht te wijzigen', () => {
+    const s = state({ query: 'programmeur' });
+    const current = searchRedesign(VACANCIES, s).results.length;
+    const alts = alternativeTerms(VACANCIES, s, current);
+    expect(alts.length).toBeGreaterThan(0);
+    expect(alts.every((a) => a.count > current && a.next.query === a.term)).toBe(true);
+    expect(s.query).toBe('programmeur');
   });
 });

@@ -7,7 +7,7 @@ import {
   type FacetOption,
   type ResolvedLocation,
 } from '../../lib/search';
-import { getDirection, type DirectionId } from '../data/directions';
+import { DIRECTIONS, getDirection, type DirectionId } from '../data/directions';
 import { R_FILTERS, R_FILTER_IDS, R_RADIUS, optionLabel, type RFilterId } from './filters';
 import {
   withDirection,
@@ -257,5 +257,85 @@ export function recoveryActions(vacancies: Vacancy[], state: RedesignState, max 
       seen.add(k);
       return true;
     })
+    .slice(0, max);
+}
+
+/* ---------- Alternatieve zoektermen (weinig of geen resultaten) ---------- */
+
+/** Handmatige lijst verwante zoektermen (begrijpelijke synoniemen en bredere termen). */
+const RELATED_TERMS: Record<string, string[]> = {
+  developer: ['ontwikkelaar', 'programmeur', 'software'],
+  ontwikkelaar: ['developer', 'programmeur', 'software'],
+  programmeur: ['developer', 'ontwikkelaar', 'software'],
+  leraar: ['docent', 'onderwijs', 'leerkracht'],
+  leerkracht: ['docent', 'leraar', 'onderwijs'],
+  docent: ['leraar', 'onderwijs', 'trainer'],
+  verpleegkundige: ['zorg', 'verzorgende', 'zorgmedewerker'],
+  verzorgende: ['zorg', 'verpleegkundige', 'zorgmedewerker'],
+  zorgmedewerker: ['zorg', 'verzorgende', 'verpleegkundige'],
+  kok: ['keuken', 'horeca', 'bediening'],
+  ober: ['bediening', 'horeca', 'gastheer'],
+  chauffeur: ['bezorger', 'logistiek', 'transport'],
+  bezorger: ['chauffeur', 'logistiek', 'magazijn'],
+  magazijn: ['logistiek', 'orderpicker', 'magazijnmedewerker'],
+  monteur: ['technicus', 'installateur', 'techniek'],
+  technicus: ['monteur', 'techniek', 'onderhoud'],
+  receptionist: ['klantenservice', 'baliemedewerker', 'secretaresse'],
+  klantenservice: ['klantcontact', 'callcenter', 'servicedesk'],
+  helpdesk: ['servicedesk', 'ict', 'support'],
+  administratief: ['administratie', 'boekhouding', 'office'],
+  boekhouder: ['administratie', 'financieel', 'boekhouding'],
+  marketing: ['communicatie', 'content', 'social media'],
+  designer: ['ontwerper', 'vormgever', 'grafisch'],
+  ontwerper: ['designer', 'vormgever', 'grafisch'],
+  verkoper: ['verkoop', 'sales', 'winkel'],
+  sales: ['verkoop', 'accountmanager', 'verkoper'],
+  hr: ['personeel', 'recruiter', 'p&o'],
+  recruiter: ['werving', 'hr', 'personeel'],
+  beveiliger: ['beveiliging', 'toezicht', 'facilitair'],
+  data: ['analist', 'data-analist', 'bi'],
+  analist: ['data', 'onderzoek', 'data-analist'],
+  stage: ['stagiair', 'afstudeerstage', 'junior'],
+  bijbaan: ['parttime', 'student', 'weekend'],
+};
+
+export interface AlternativeTerm {
+  term: string;
+  count: number;
+  next: RedesignState;
+}
+
+/** Drempel waaronder we alternatieve zoektermen aanbieden. */
+export const FEW_RESULTS = 3;
+
+/**
+ * Verwante zoektermen die met de huidige locatie en filters méér vacatures opleveren.
+ * Ze worden alleen aangeboden: de zoekopdracht verandert pas als de gebruiker er één kiest.
+ */
+export function alternativeTerms(vacancies: Vacancy[], state: RedesignState, current: number, max = 5): AlternativeTerm[] {
+  const query = state.query.trim().toLowerCase();
+  if (!query) return [];
+  const tokens = tokenize(query);
+  const candidates = new Set<string>();
+  for (const t of tokens) for (const r of RELATED_TERMS[t] ?? []) candidates.add(r);
+  for (const [key, related] of Object.entries(RELATED_TERMS)) {
+    if (related.some((r) => tokens.includes(r))) candidates.add(key);
+  }
+  // Zoektermen van richtingen waarvan een functienaam of zoekterm op de zoekopdracht lijkt.
+  for (const d of DIRECTIONS) {
+    const words = [d.name, ...d.searchTerms, ...d.roles.map((r) => r.name)].join(' ').toLowerCase();
+    if (tokens.some((t) => t.length >= 3 && words.includes(t))) d.searchTerms.forEach((s) => candidates.add(s));
+  }
+  // Langere zoekopdracht: probeer ook de losse woorden.
+  if (tokens.length > 1) tokens.filter((t) => t.length >= 3).forEach((t) => candidates.add(t));
+
+  return [...candidates]
+    .filter((term) => term !== query)
+    .map((term) => {
+      const next = withQuery(state, term, state.location);
+      return { term, count: countResults(vacancies, next), next };
+    })
+    .filter((a) => a.count > current)
+    .sort((a, b) => b.count - a.count || a.term.localeCompare(b.term))
     .slice(0, max);
 }

@@ -1,4 +1,4 @@
-import { useEffect, useId, useState, type FormEvent } from 'react';
+import { useEffect, useId, useState, type FormEvent, type ReactNode } from 'react';
 import { CITIES, PROVINCES } from '../../data/locations';
 import { resolveLocation } from '../../lib/search';
 import { formatNumber } from '../../lib/format';
@@ -84,6 +84,19 @@ export function FilterPanel({ state, facets, activeCount, onLocation, onRadius, 
               onToggle={onToggle}
               highlight
               hint="Soort contract. Je kunt meerdere kiezen."
+              extra={
+                <label className={styles.exclude}>
+                  <input
+                    type="checkbox"
+                    checked={(state.filters.internship ?? []).includes('uitsluiten')}
+                    onChange={() => onToggle('internship', 'uitsluiten')}
+                  />
+                  <span>Stages uitsluiten</span>
+                  <span className={styles.chipCount} aria-label={`${facets.internship[0].count} vacatures`}>
+                    {formatNumber(facets.internship[0].count)}
+                  </span>
+                </label>
+              }
             />
           </div>
 
@@ -211,9 +224,10 @@ interface ChipGroupProps {
   onToggle: (id: RFilterId, value: string) => void;
   hint: string;
   highlight?: boolean;
+  extra?: ReactNode;
 }
 
-function ChipGroup({ id, facets, selected, onToggle, hint, highlight = false }: ChipGroupProps) {
+function ChipGroup({ id, facets, selected, onToggle, hint, highlight = false, extra }: ChipGroupProps) {
   const def = R_FILTERS[id];
   const hintId = useId();
   return (
@@ -246,6 +260,7 @@ function ChipGroup({ id, facets, selected, onToggle, hint, highlight = false }: 
       <p className={styles.hint} id={hintId}>
         {hint}
       </p>
+      {extra}
     </fieldset>
   );
 }

@@ -296,6 +296,9 @@ function Suggestions({ explore, headingRef, onUpdate }: SuggestionsProps) {
             <strong>Op basis van je antwoorden:</strong> {basis.join(' · ')}.
           </p>
         )}
+        <p className={styles.disclaimer}>
+          Dit zijn mogelijkheden om te verkennen, geen loopbaanadvies. Jij bepaalt wat je verder bekijkt.
+        </p>
         <button type="button" className={styles.adjust} onClick={() => onUpdate({ step: 1 })}>
           {hasPrefs(prefs) ? 'Pas je voorkeuren aan' : 'Beantwoord de vragen'}
         </button>

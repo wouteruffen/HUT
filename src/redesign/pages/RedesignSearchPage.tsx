@@ -16,6 +16,7 @@ import { RedesignLayout } from '../components/RedesignLayout';
 import { FilterPanel } from '../components/FilterPanel';
 import { ResultsSummary } from '../components/ResultsSummary';
 import { RecoveryPanel } from '../components/RecoveryPanel';
+import { AlternativeTerms } from '../components/AlternativeTerms';
 import { DirectionContext } from '../components/DirectionContext';
 import { RedesignCard } from '../components/RedesignCard';
 import { RedesignDetail } from '../components/RedesignDetail';
@@ -30,6 +31,8 @@ import {
   searchRedesign,
   type ActiveChoice,
   type RecoveryAction,
+  FEW_RESULTS,
+  alternativeTerms,
 } from '../lib/search';
 import {
   countActiveChoices,
@@ -71,6 +74,11 @@ export function RedesignSearchPage() {
   const pageItems = results.slice((page - 1) * PAGE_SIZE, page * PAGE_SIZE);
   const selected = pageItems.find((v) => v.id === state.selectedId) ?? pageItems[0];
   const recovery = useMemo(() => (results.length === 0 ? recoveryActions(VACANCIES, state) : []), [results.length, state]);
+
+  const altTerms = useMemo(
+    () => (state.query && results.length <= FEW_RESULTS ? alternativeTerms(VACANCIES, state, results.length) : []),
+    [state, results.length],
+  );
 
   const heading = [
     state.query ? `voor ‘${state.query}’` : direction ? undefined : 'alle vacatures',
@@ -187,6 +195,16 @@ export function RedesignSearchPage() {
               onClearAll={clearAll}
             />
           </div>
+
+          <AlternativeTerms
+            query={state.query}
+            total={results.length}
+            terms={altTerms}
+            onChoose={(t) => {
+              apply(t.next);
+              focusResults();
+            }}
+          />
 
           {results.length === 0 ? (
             <RecoveryPanel

@@ -32,23 +32,29 @@ export function RedesignHome() {
               Ontdek wat bij je past
             </h2>
             <p>
-              Weet je nog niet welke functie je zoekt? Beantwoord drie korte vragen over wat je graag doet. Alle vragen
-              zijn optioneel en je kunt je antwoorden altijd aanpassen.
+              Weet je nog niet welke functie je zoekt? Begin waar je wilt: bij wat je graag doet, bij onderwerpen die je
+              aanspreken of bij een vakgebied. Alle vragen zijn optioneel en je kunt je antwoorden altijd aanpassen.
             </p>
           </div>
           <div className={styles.exploreActions}>
             <Link to={exploreUrl(EMPTY_PREFS, 1)} className={styles.next}>
-              Start met ontdekken
+              Begin bij wat je graag doet
             </Link>
+            <Link to={exploreUrl(EMPTY_PREFS, 2)} className={styles.back}>
+              Begin bij onderwerpen die je interesseren
+            </Link>
+            <a href="#richtingen-titel" className={styles.back}>
+              Begin bij een vakgebied
+            </a>
             <Link to={exploreUrl(EMPTY_PREFS, 4)} className={styles.back}>
-              Sla de vragen over en bekijk voorbeelden
+              Bekijk direct voorbeelden, zonder vragen
             </Link>
           </div>
         </section>
 
         <section className={styles.block} aria-labelledby="richtingen-titel">
           <h2 id="richtingen-titel" className={styles.blockTitle}>
-            Of kies direct een richting
+            Of kies direct een vakgebied
           </h2>
           <ul className={styles.directionGrid}>
             {DIRECTIONS.map((d) => (

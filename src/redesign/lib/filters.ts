@@ -9,7 +9,7 @@ import { CONTRACT_TYPES, directionOf } from './vacancyInfo';
  * (salaris, werkplek, ervaring, datum) en voegt "Richting" en "Uren per week" toe.
  * "Dienstverband" bevat alleen contractsoorten; fulltime/parttime valt onder uren.
  */
-export type RFilterId = 'direction' | 'contract' | 'hours' | 'salary' | 'workplace' | 'experience' | 'datePosted';
+export type RFilterId = 'direction' | 'contract' | 'internship' | 'hours' | 'salary' | 'workplace' | 'experience' | 'datePosted';
 
 export interface RFilterDef {
   id: RFilterId;
@@ -69,6 +69,14 @@ export const R_FILTERS: Record<RFilterId, RFilterDef> = {
     selection: 'multi',
     options: CONTRACT_TYPES.map((t) => ({ value: t, label: JOB_TYPE_LABELS[t] })),
     matches: (v, value) => v.jobTypes.includes(value as JobType),
+  },
+  internship: {
+    id: 'internship',
+    label: 'Stages',
+    param: 'stage',
+    selection: 'single',
+    options: [{ value: 'uitsluiten', label: 'uitgesloten' }],
+    matches: (v, value) => value !== 'uitsluiten' || !v.jobTypes.includes('stage'),
   },
   hours: {
     id: 'hours',
