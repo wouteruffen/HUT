@@ -3,6 +3,7 @@ import { SavedJobsProvider } from './context/SavedJobsContext';
 import { ToastProvider } from './context/ToastContext';
 import { ROUTES } from './lib/searchState';
 import { HomePage } from './pages/HomePage';
+import { LandingPage } from './pages/LandingPage';
 import { LauncherPage } from './pages/LauncherPage';
 import { NotFoundPage } from './pages/NotFoundPage';
 import { SearchPage } from './pages/SearchPage';
@@ -27,7 +28,8 @@ export function App() {
       <ToastProvider>
         <Routes>
           <Route element={<BaselineRoot />}>
-            <Route path={ROUTES.home} element={<HomePage />} />
+            <Route path={ROUTES.home} element={<LandingPage />} />
+            <Route path={ROUTES.feed} element={<HomePage />} />
             <Route path={ROUTES.results} element={<SearchPage />} />
             <Route path={ROUTES.vacancy} element={<VacancyPage />} />
             <Route path="*" element={<NotFoundPage />} />

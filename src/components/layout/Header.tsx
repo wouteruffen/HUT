@@ -13,7 +13,7 @@ interface NavItem {
 }
 
 const NAV_ITEMS: NavItem[] = [
-  { label: 'Startpagina', to: ROUTES.home, activeOn: [ROUTES.home, ROUTES.results, ROUTES.vacancy] },
+  { label: 'Startpagina', to: ROUTES.home, activeOn: [ROUTES.home, ROUTES.feed, ROUTES.results, ROUTES.vacancy] },
   { label: 'Bedrijfsreviews' },
   { label: 'Salarischeck' },
 ];
@@ -26,7 +26,12 @@ const ACCOUNT_ITEMS: { icon: IconName; label: string }[] = [
   { icon: 'person', label: 'Profiel' },
 ];
 
-export function Header() {
+interface HeaderProps {
+  /** Uitgelogde weergave (startpagina): "Inloggen" en "Land en taal" in plaats van accounticonen. */
+  signedOut?: boolean;
+}
+
+export function Header({ signedOut = false }: HeaderProps) {
   const { pathname } = useLocation();
   const { showToast } = useToast();
   const notAvailable = () => showToast(NOT_AVAILABLE_MESSAGE);
@@ -61,6 +66,17 @@ export function Header() {
         </nav>
 
         <div className={styles.actions}>
+          {signedOut ? (
+            <>
+              <button type="button" className={styles.signIn} onClick={notAvailable}>
+                Inloggen
+              </button>
+              <span className={styles.divider} aria-hidden="true" />
+              <button type="button" className={styles.employers} onClick={notAvailable}>
+                <span className={styles.lang}>NL</span> Land en taal
+              </button>
+            </>
+          ) : (
           <ul className={styles.account}>
             {ACCOUNT_ITEMS.map((item) => (
               <li key={item.label}>
@@ -70,6 +86,7 @@ export function Header() {
               </li>
             ))}
           </ul>
+          )}
           <span className={styles.divider} aria-hidden="true" />
           <button type="button" className={styles.employers} onClick={notAvailable}>
             Werkgevers / Plaats vacature

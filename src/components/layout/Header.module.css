@@ -117,3 +117,23 @@
     display: none;
   }
 }
+
+/* Uitgelogde weergave */
+.signIn {
+  padding: 0;
+  color: var(--color-link);
+  font-size: var(--font-size-sm);
+  font-weight: 700;
+  background: none;
+  border: 0;
+}
+
+.signIn:hover {
+  text-decoration: underline;
+}
+
+.lang {
+  margin-right: 0.25rem;
+  font-size: 0.625rem;
+  font-weight: 700;
+}

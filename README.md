@@ -18,7 +18,7 @@ One dev server serves both versions:
 
 - **Launcher** (for the moderator, not part of the tested screens): `http://localhost:5173/vergelijk` – two links that
   each open a version in a new tab.
-- **Original (baseline)**: `http://localhost:5173/` – unchanged.
+- **Original (baseline)**: `http://localhost:5173/` – signed-out Indeed start page (“Je volgende baan begint hier”); the signed-in “Vacatures voor jou” page moved to `/voor-jou`.
 - **Redesign**: `http://localhost:5173/redesign` – adds *Ontdek wat bij je past* (explore without a job title),
   visible filters (Locatie, Afstand, Uren per week, Dienstverband), active choices with a “what changed” note,
   comparable vacancy fields and a recovery panel for zero results.

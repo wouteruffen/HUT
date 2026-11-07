@@ -22,7 +22,7 @@ export function VacancyPage() {
   // Geopend vanaf de startpagina (src=home) of vanuit de zoekresultaten.
   const fromHome = params.get('src') === 'home';
   const backHref = fromHome
-    ? `${ROUTES.home}${vacancy ? `?vjk=${encodeURIComponent(vacancy.id)}` : ''}`
+    ? `${ROUTES.feed}${vacancy ? `?vjk=${encodeURIComponent(vacancy.id)}` : ''}`
     : resultsUrl(withSelected(searchState, vacancy?.id));
   const backLabel = fromHome ? 'Terug naar Vacatures voor jou' : 'Terug naar zoekresultaten';
 
