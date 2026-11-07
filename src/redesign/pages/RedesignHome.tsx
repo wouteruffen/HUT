@@ -1,3 +1,4 @@
+import { SEARCH_SUGGESTIONS } from '../../data/searchSuggestions';
 import { Link, useNavigate } from 'react-router-dom';
 import { VACANCIES } from '../../data/vacancies';
 import { useDocumentTitle } from '../../hooks/useDocumentTitle';
@@ -22,7 +23,7 @@ export function RedesignHome() {
             Vacatures zoeken
           </h1>
           <p className={styles.homeLead}>Weet je welke functie of welk bedrijf je zoekt? Zoek direct.</p>
-          <SearchBar onSearch={(q, l) => navigate(resultsUrl(withQuery(EMPTY_STATE, q, l)))} />
+          <SearchBar suggestions={SEARCH_SUGGESTIONS} onSearch={(q, l) => navigate(resultsUrl(withQuery(EMPTY_STATE, q, l)))} />
         </section>
 
         <section className={styles.exploreRoute} aria-labelledby="ontdek-titel">

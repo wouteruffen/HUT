@@ -1,3 +1,4 @@
+import { SEARCH_SUGGESTIONS } from '../../data/searchSuggestions';
 import { useEffect } from 'react';
 import { Link, useNavigate, useSearchParams } from 'react-router-dom';
 import { VACANCIES } from '../../data/vacancies';
@@ -44,6 +45,7 @@ export function RedesignVacancyPage() {
     <RedesignLayout>
       <div className={styles.searchArea}>
         <SearchBar
+          suggestions={SEARCH_SUGGESTIONS}
           key={`${state.query}|${state.location}`}
           initialQuery={state.query}
           initialLocation={state.location}
