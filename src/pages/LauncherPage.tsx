@@ -1,14 +1,13 @@
 import { Link } from 'react-router-dom';
 import { useDocumentTitle } from '../hooks/useDocumentTitle';
-import { ROUTES } from '../lib/searchState';
 import { R_ROUTES } from '../redesign/lib/state';
 import styles from './LauncherPage.module.css';
 
 const VERSIONS = [
   {
     label: 'Originele versie openen',
-    description: 'Huidige Indeed-ervaring (baseline), ongewijzigd.',
-    path: ROUTES.home,
+    description: 'De echte Indeed-website (nl.indeed.com).',
+    path: 'https://nl.indeed.com/',
   },
   {
     label: 'Redesign openen',
@@ -36,17 +35,22 @@ export function LauncherPage() {
         {VERSIONS.map((v) => (
           <li key={v.path} className={styles.item}>
             <div className={styles.actions}>
-              <Link to={v.path} className={styles.link}>
-                {v.label}
-              </Link>
+              {v.path.startsWith('http') ? (
+                <a href={v.path} className={styles.link}>
+                  {v.label}
+                </a>
+              ) : (
+                <Link to={v.path} className={styles.link}>
+                  {v.label}
+                </Link>
+              )}
               <a href={v.path} target="_blank" rel="noopener noreferrer" className={styles.newTab}>
                 Open in nieuw tabblad
               </a>
             </div>
             <p className={styles.desc}>{v.description}</p>
             <code className={styles.url}>
-              {origin}
-              {v.path}
+              {v.path.startsWith('http') ? v.path : origin + v.path}
             </code>
           </li>
         ))}
