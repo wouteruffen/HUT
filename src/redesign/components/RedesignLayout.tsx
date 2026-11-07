@@ -58,6 +58,14 @@ function RedesignHeader() {
           </ul>
         </nav>
         <div className={baseHeader.actions}>
+          <button type="button" className={baseHeader.signIn} onClick={notAvailable}>
+            Inloggen
+          </button>
+          <span className={baseHeader.divider} aria-hidden="true" />
+          <button type="button" className={baseHeader.employers} onClick={notAvailable}>
+            <span className={baseHeader.lang}>NL</span> Land en taal
+          </button>
+          <span className={baseHeader.divider} aria-hidden="true" />
           <button type="button" className={baseHeader.employers} onClick={notAvailable}>
             Werkgevers / Plaats vacature
           </button>
