@@ -44,6 +44,18 @@ export function tokenize(query: string): string[] {
 /* ---------- Locatie ---------- */
 
 export function resolveLocation(input: string): ResolvedLocation {
+  // Suggesties als "Groningen (stad)" en "Groningen (provincie)" maken onderscheid bij gelijke namen.
+  const qualified = input.trim().match(/^(.*)\((stad|provincie)\)$/i);
+  if (qualified) {
+    const name = normalize(qualified[1]);
+    if (qualified[2].toLowerCase() === 'provincie') {
+      const province = PROVINCES.find((p) => normalize(p) === name);
+      if (province) return { kind: 'province', province };
+    } else {
+      const city = CITIES.find((c) => normalize(c.name) === name);
+      if (city) return { kind: 'city', city };
+    }
+  }
   const value = normalize(input);
   if (!value || ANYWHERE_LOCATION_TERMS.includes(value)) return { kind: 'anywhere' };
   if (REMOTE_LOCATION_TERMS.includes(value)) return { kind: 'remote' };

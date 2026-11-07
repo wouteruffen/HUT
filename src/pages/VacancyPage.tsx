@@ -1,3 +1,4 @@
+import { SEARCH_SUGGESTIONS } from '../data/searchSuggestions';
 import { useEffect } from 'react';
 import { Link, useNavigate, useSearchParams } from 'react-router-dom';
 import { VACANCIES } from '../data/vacancies';
@@ -36,6 +37,7 @@ export function VacancyPage() {
       <div className={styles.searchArea}>
         <div className={styles.searchContainer}>
           <SearchBar
+            suggestions={SEARCH_SUGGESTIONS}
             key={`${searchState.query}|${searchState.location}`}
             initialQuery={searchState.query}
             initialLocation={searchState.location}

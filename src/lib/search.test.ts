@@ -209,3 +209,10 @@ describe('facetten', () => {
     expect(computeFacets(VACANCIES, criteria({ location: 'Zwolle' })).some((f) => f.id === 'radius')).toBe(true);
   });
 });
+
+describe('locatiesuggesties met (stad)/(provincie)', () => {
+  it('onderscheidt stad en provincie bij dezelfde naam', () => {
+    expect(resolveLocation('Groningen (stad)')).toMatchObject({ kind: 'city' });
+    expect(resolveLocation('Groningen (provincie)')).toEqual({ kind: 'province', province: 'Groningen' });
+  });
+});

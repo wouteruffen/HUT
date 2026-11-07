@@ -1,3 +1,4 @@
+import { SEARCH_SUGGESTIONS } from '../data/searchSuggestions';
 import { useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { NOT_AVAILABLE_MESSAGE, useToast } from '../context/ToastContext';
@@ -25,7 +26,7 @@ export function LandingPage() {
     <PageLayout signedOut>
       <div className={styles.page} data-landing>
         <div className={styles.search}>
-          <SearchBar onSearch={search} />
+          <SearchBar suggestions={SEARCH_SUGGESTIONS} onSearch={search} />
         </div>
 
         <section className={styles.hero}>

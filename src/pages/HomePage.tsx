@@ -1,3 +1,4 @@
+import { SEARCH_SUGGESTIONS } from '../data/searchSuggestions';
 import { useNavigate, useSearchParams } from 'react-router-dom';
 import type { Vacancy } from '../types/vacancy';
 import { DEMO_USER } from '../data/demoUser';
@@ -47,7 +48,7 @@ export function HomePage() {
   return (
     <PageLayout decorated>
       <div className={styles.searchArea}>
-        <SearchBar initialLocation={DEMO_USER.postcode} onSearch={search} />
+        <SearchBar suggestions={SEARCH_SUGGESTIONS} initialLocation={DEMO_USER.postcode} onSearch={search} />
       </div>
 
       <div className={styles.container}>
