@@ -23,9 +23,6 @@ export function RedesignHome() {
           </h1>
           <p className={styles.homeLead}>Weet je welke functie of welk bedrijf je zoekt? Zoek direct.</p>
           <SearchBar onSearch={(q, l) => navigate(resultsUrl(withQuery(EMPTY_STATE, q, l)))} />
-          <p className={styles.homeAll}>
-            <Link to={resultsUrl(EMPTY_STATE)}>Of bekijk alle {VACANCIES.length} vacatures</Link>
-          </p>
         </section>
 
         <section className={styles.exploreRoute} aria-labelledby="ontdek-titel">
