@@ -1,0 +1,43 @@
+.searchArea {
+  padding: 1.5rem 1.5rem 0;
+}
+
+.container {
+  max-width: 53.4375rem;
+  margin: 0 auto;
+  padding: 1.5rem 1.5rem 2rem;
+  box-sizing: content-box;
+}
+
+.back {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.375rem;
+  min-height: 2.75rem;
+  margin-bottom: 0.5rem;
+  color: var(--color-link);
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.back:hover {
+  text-decoration: underline;
+}
+
+.notFound {
+  padding: 1.5rem;
+  background: var(--color-surface);
+  border-radius: var(--radius-lg);
+}
+
+.notFound h1 {
+  font-size: var(--font-size-xl);
+}
+
+@media (max-width: 720px) {
+  .searchArea,
+  .container {
+    padding-left: 1rem;
+    padding-right: 1rem;
+  }
+}

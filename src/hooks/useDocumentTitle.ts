@@ -2,8 +2,9 @@ import { useEffect } from 'react';
 
 const SUFFIX = 'Indeed-prototype';
 
-export function useDocumentTitle(title: string) {
+/** Het redesign geeft een eigen achtervoegsel mee, zodat de tabbladen te onderscheiden zijn. */
+export function useDocumentTitle(title: string, suffix = SUFFIX) {
   useEffect(() => {
-    document.title = title ? `${title} | ${SUFFIX}` : SUFFIX;
-  }, [title]);
+    document.title = title ? `${title} | ${suffix}` : suffix;
+  }, [title, suffix]);
 }

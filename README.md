@@ -12,6 +12,20 @@ npm test           # search/filter/URL-state tests
 npm run build      # type check + production build
 ```
 
+## Original and redesign side by side
+
+One dev server serves both versions:
+
+- **Launcher** (for the moderator, not part of the tested screens): `http://localhost:5173/vergelijk` – two links that
+  each open a version in a new tab.
+- **Original (baseline)**: `http://localhost:5173/` – unchanged.
+- **Redesign**: `http://localhost:5173/redesign` – adds *Ontdek wat bij je past* (explore without a job title),
+  visible filters (Locatie, Afstand, Uren per week, Dienstverband), active choices with a “what changed” note,
+  comparable vacancy fields and a recovery panel for zero results.
+
+Each version keeps its own search, filters, selected vacancy and saved jobs. Redesign code lives in `src/redesign/`;
+see [docs/redesign.md](docs/redesign.md) for requirements, decisions, added demo content and limitations.
+
 ## Page states
 
 - **Signed-in homepage** (`/`): "Welkom, Wouter", preference chips and *Vacatures voor jou* next to the detail

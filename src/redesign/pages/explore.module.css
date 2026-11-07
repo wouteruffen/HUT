@@ -1,0 +1,599 @@
+/* Gedeelde stijlen voor startpagina, verkenroute en richtingpagina van het redesign. */
+
+.page,
+.home {
+  max-width: 64rem;
+  margin: 0 auto;
+  padding: 2rem 1.5rem 3rem;
+  box-sizing: content-box;
+}
+
+.eyebrow {
+  color: var(--color-primary);
+  font-size: var(--font-size-sm);
+  font-weight: 700;
+}
+
+.title {
+  font-size: 2rem;
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+.title:focus {
+  outline: none;
+}
+
+.title:focus-visible {
+  outline: 2px solid var(--color-focus);
+  outline-offset: 4px;
+}
+
+.lead {
+  margin-top: 0.5rem;
+  font-size: var(--font-size-lg);
+  color: var(--color-text-secondary);
+}
+
+/* ---------- Knoppen ---------- */
+
+.next,
+.back,
+.skip {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 2.75rem;
+  padding: 0 1.25rem;
+  font-size: var(--font-size-md);
+  font-weight: 700;
+  text-decoration: none;
+  border-radius: var(--radius-md);
+}
+
+.next {
+  color: #fff;
+  background: var(--color-primary);
+  border: 0;
+}
+
+.next:hover {
+  background: var(--color-primary-hover);
+}
+
+.back {
+  color: var(--color-primary);
+  background: var(--color-surface);
+  border: 1px solid var(--color-primary);
+}
+
+.back:hover {
+  background: var(--color-badge-apply-bg);
+}
+
+.skip {
+  color: var(--color-text);
+  background: var(--color-surface-muted);
+  border: 1px solid var(--color-border-card);
+}
+
+.skip:hover {
+  background: var(--color-border);
+}
+
+.linkButton {
+  padding: 0.25rem 0;
+  color: var(--color-link);
+  font-weight: 700;
+  text-decoration: underline;
+  background: none;
+  border: 0;
+}
+
+/* ---------- Vragen ---------- */
+
+.questionWrap {
+  max-width: 48rem;
+  margin: 0 auto;
+}
+
+.progress {
+  display: flex;
+  gap: 0.375rem;
+  margin: 0.5rem 0 1rem;
+}
+
+.progressStep {
+  flex: 1;
+  height: 0.375rem;
+  background: var(--color-border);
+  border-radius: var(--radius-pill);
+}
+
+.progressDone {
+  background: var(--color-primary);
+}
+
+.question {
+  padding: 1.5rem;
+  background: var(--color-surface);
+  border: 1px solid var(--color-border-card);
+  border-radius: var(--radius-lg);
+}
+
+.fieldset {
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.legend {
+  padding: 0;
+}
+
+.stepCount {
+  display: block;
+  color: var(--color-text-secondary);
+  font-size: var(--font-size-sm);
+}
+
+.help {
+  margin: 0.25rem 0 1rem;
+  color: var(--color-text-secondary);
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(17rem, 1fr));
+  gap: 0.625rem;
+}
+
+.option {
+  display: flex;
+  gap: 0.75rem;
+  align-items: flex-start;
+  padding: 0.75rem 0.875rem;
+  background: var(--color-surface);
+  border: 1px solid var(--color-border-strong);
+  border-radius: var(--radius-md);
+  cursor: pointer;
+}
+
+.option:hover {
+  border-color: var(--color-primary);
+}
+
+.option input {
+  flex: none;
+  width: 1.25rem;
+  height: 1.25rem;
+  margin: 0.125rem 0 0;
+  accent-color: var(--color-primary);
+}
+
+.option:has(input:focus-visible) {
+  outline: 2px solid var(--color-focus);
+  outline-offset: 2px;
+}
+
+.optionChecked {
+  background: var(--color-badge-apply-bg);
+  border-color: var(--color-primary);
+  box-shadow: inset 0 0 0 1px var(--color-primary);
+}
+
+.optionLabel {
+  display: block;
+  font-weight: 700;
+}
+
+.optionExample {
+  display: block;
+  color: var(--color-text-secondary);
+  font-size: var(--font-size-sm);
+}
+
+.nav {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0.75rem;
+  margin-top: 1.5rem;
+}
+
+.navRight {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+
+.skipAll {
+  margin-top: 1rem;
+  font-size: var(--font-size-sm);
+  text-align: center;
+}
+
+/* ---------- Suggesties ---------- */
+
+.basis {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem 1.5rem;
+  margin: 1rem 0 1.25rem;
+  padding: 0.875rem 1rem;
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+}
+
+.basis p {
+  flex: 1 1 24rem;
+}
+
+.adjust {
+  min-height: 2.75rem;
+  padding: 0 1rem;
+  color: var(--color-primary);
+  font-weight: 700;
+  background: var(--color-surface);
+  border: 1px solid var(--color-primary);
+  border-radius: var(--radius-md);
+}
+
+.adjust:hover {
+  background: var(--color-badge-apply-bg);
+}
+
+.rejected {
+  margin-bottom: 1.25rem;
+  padding: 1rem;
+  background: #fff8e6;
+  border: 1px solid #f0d58c;
+  border-radius: var(--radius-lg);
+}
+
+.rejected:focus {
+  outline: none;
+}
+
+.rejected:focus-visible {
+  outline: 2px solid var(--color-focus);
+  outline-offset: 2px;
+}
+
+.altTitle {
+  margin: 0.75rem 0 0.5rem;
+  font-size: var(--font-size-md);
+  font-weight: 700;
+}
+
+.altList {
+  display: grid;
+  gap: 0.5rem;
+  padding: 0;
+  list-style: none;
+}
+
+.altList li {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.75rem 1rem;
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+}
+
+.altName {
+  display: block;
+  color: var(--color-link);
+  font-weight: 700;
+}
+
+.altDiff {
+  display: block;
+  color: var(--color-text-secondary);
+  font-size: var(--font-size-sm);
+}
+
+.altVacancies {
+  flex: none;
+  color: var(--color-primary);
+  font-size: var(--font-size-sm);
+  font-weight: 700;
+}
+
+.cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(19rem, 1fr));
+  gap: 1rem;
+}
+
+.others {
+  margin-top: 1.5rem;
+}
+
+.othersToggle {
+  min-height: 2.75rem;
+  padding: 0 1rem;
+  font-weight: 700;
+  background: var(--color-surface);
+  border: 1px solid var(--color-border-strong);
+  border-radius: var(--radius-md);
+}
+
+.othersToggle:hover {
+  background: var(--color-surface-muted);
+}
+
+.othersList {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(19rem, 1fr));
+  gap: 0.5rem;
+  margin-top: 0.75rem;
+  padding: 0;
+  list-style: none;
+}
+
+.othersList li {
+  padding: 0.75rem 1rem;
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+}
+
+.footerNote {
+  margin-top: 2rem;
+  color: var(--color-text-secondary);
+  font-size: var(--font-size-sm);
+}
+
+.footerNote a {
+  color: var(--color-link);
+  font-weight: 700;
+}
+
+/* ---------- Richtingpagina ---------- */
+
+.backLink {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.375rem;
+  min-height: 2.75rem;
+  color: var(--color-link);
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.backLink:hover {
+  text-decoration: underline;
+}
+
+.directionHeader {
+  margin-top: 0.5rem;
+}
+
+.reasonBox {
+  margin-top: 0.75rem;
+  padding: 0.625rem 0.875rem;
+  color: var(--color-match-text);
+  background: var(--color-match-bg);
+  border-radius: var(--radius-md);
+}
+
+.headerActions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-top: 1rem;
+}
+
+.infoGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(18rem, 1fr));
+  gap: 1rem;
+  margin-top: 1.5rem;
+}
+
+.infoBox {
+  padding: 1.25rem;
+  background: var(--color-surface);
+  border: 1px solid var(--color-border-card);
+  border-radius: var(--radius-lg);
+}
+
+.infoBox h2 {
+  margin-bottom: 0.5rem;
+  font-size: var(--font-size-lg);
+  font-weight: 700;
+}
+
+.infoBox ul {
+  padding-left: 1.25rem;
+}
+
+.fitNote {
+  margin-top: 0.5rem;
+  color: var(--color-match-text);
+  font-size: var(--font-size-sm);
+  font-weight: 600;
+}
+
+.block {
+  margin-top: 2rem;
+}
+
+.blockTitle {
+  margin-bottom: 0.75rem;
+  font-size: var(--font-size-xl);
+  font-weight: 700;
+}
+
+.roles {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(18rem, 1fr));
+  gap: 0.75rem;
+  padding: 0;
+  list-style: none;
+}
+
+.role {
+  padding: 1rem;
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+}
+
+.role h3 {
+  font-size: var(--font-size-md);
+  font-weight: 700;
+}
+
+.role p {
+  margin-top: 0.25rem;
+  font-size: var(--font-size-sm);
+}
+
+.role dl {
+  margin: 0.5rem 0 0;
+  font-size: var(--font-size-sm);
+}
+
+.role dt {
+  margin-top: 0.375rem;
+  font-weight: 700;
+}
+
+.role dd {
+  margin: 0;
+  color: var(--color-text-secondary);
+}
+
+.examples {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(19rem, 1fr));
+  gap: 0.75rem;
+  padding: 0;
+  list-style: none;
+}
+
+.moreLink {
+  display: inline-block;
+  margin-top: 0.75rem;
+  color: var(--color-link);
+  font-weight: 700;
+}
+
+/* ---------- Startpagina ---------- */
+
+.searchRoute {
+  text-align: center;
+}
+
+.homeTitle {
+  font-size: var(--font-size-2xl);
+  font-weight: 700;
+}
+
+.homeLead {
+  margin: 0.25rem 0 1rem;
+  color: var(--color-text-secondary);
+}
+
+.homeAll {
+  margin-top: 0.75rem;
+  font-size: var(--font-size-sm);
+}
+
+.homeAll a {
+  color: var(--color-link);
+  font-weight: 700;
+}
+
+.exploreRoute {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem 2rem;
+  margin-top: 2.5rem;
+  padding: 1.5rem;
+  background: var(--color-surface);
+  border: 2px solid var(--color-primary);
+  border-radius: var(--radius-lg);
+}
+
+.exploreText {
+  flex: 1 1 24rem;
+}
+
+.exploreTitle {
+  margin-bottom: 0.25rem;
+  font-size: var(--font-size-2xl);
+  font-weight: 700;
+  color: var(--color-primary);
+}
+
+.exploreActions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+
+.directionGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(14rem, 1fr));
+  gap: 0.5rem;
+  padding: 0;
+  list-style: none;
+}
+
+.directionTile {
+  display: block;
+  height: 100%;
+  padding: 0.75rem 1rem;
+  text-decoration: none;
+  background: var(--color-surface);
+  border: 1px solid var(--color-border-card);
+  border-radius: var(--radius-md);
+}
+
+.directionTile:hover {
+  border-color: var(--color-primary);
+}
+
+@media (max-width: 720px) {
+  .page,
+  .home {
+    padding: 1.25rem 1rem 2rem;
+  }
+
+  .title {
+    font-size: 1.625rem;
+  }
+
+  .question {
+    padding: 1rem;
+  }
+
+  .nav,
+  .navRight {
+    flex-direction: column-reverse;
+    align-items: stretch;
+  }
+
+  .altList li {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.25rem;
+  }
+
+  .exploreActions {
+    flex-direction: column;
+    align-items: stretch;
+    width: 100%;
+  }
+}

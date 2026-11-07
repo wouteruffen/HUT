@@ -1,0 +1,82 @@
+import type { DirectionId } from './directions';
+
+/**
+ * Verkenmetadata bij de bestaande vacatures (alleen gebruikt door het redesign).
+ * De vacaturedata zelf (`src/data/vacancies.ts`) is ongewijzigd en wordt door beide
+ * versies gebruikt. Elke vacature hoort bij precies één richting en één functie
+ * (`role`, zie `directions.ts`).
+ */
+export interface VacancyExploration {
+  direction: DirectionId;
+  role: string;
+}
+
+export const VACANCY_EXPLORATION: Record<string, VacancyExploration> = {
+  'vac-001': { direction: 'software', role: 'developer' },
+  'vac-002': { direction: 'software', role: 'developer' },
+  'vac-003': { direction: 'software', role: 'developer' },
+  'vac-004': { direction: 'software', role: 'developer' },
+  'vac-005': { direction: 'ontwerp-marketing', role: 'ux' },
+  'vac-006': { direction: 'ontwerp-marketing', role: 'ux' },
+  'vac-007': { direction: 'data', role: 'analist' },
+  'vac-008': { direction: 'data', role: 'analist' },
+  'vac-009': { direction: 'klantcontact', role: 'klantenservice' },
+  'vac-010': { direction: 'klantcontact', role: 'klantenservice' },
+  'vac-011': { direction: 'zorg', role: 'verpleegkundige' },
+  'vac-012': { direction: 'zorg', role: 'verzorgende' },
+  'vac-013': { direction: 'zorg', role: 'zorgassistent' },
+  'vac-014': { direction: 'logistiek', role: 'magazijn' },
+  'vac-015': { direction: 'logistiek', role: 'magazijn' },
+  'vac-016': { direction: 'logistiek', role: 'magazijn' },
+  'vac-017': { direction: 'logistiek', role: 'chauffeur' },
+  'vac-018': { direction: 'logistiek', role: 'chauffeur' },
+  'vac-019': { direction: 'horeca-winkel', role: 'bediening' },
+  'vac-020': { direction: 'horeca-winkel', role: 'keuken' },
+  'vac-021': { direction: 'horeca-winkel', role: 'keuken' },
+  'vac-022': { direction: 'onderwijs', role: 'docent' },
+  'vac-023': { direction: 'onderwijs', role: 'onderwijsassistent' },
+  'vac-024': { direction: 'verkoop', role: 'accountmanager' },
+  'vac-025': { direction: 'verkoop', role: 'binnendienst' },
+  'vac-026': { direction: 'administratie-recht', role: 'administratief' },
+  'vac-027': { direction: 'administratie-recht', role: 'controller' },
+  'vac-028': { direction: 'personeel', role: 'hr-adviseur' },
+  'vac-029': { direction: 'personeel', role: 'recruiter' },
+  'vac-030': { direction: 'ontwerp-marketing', role: 'marketeer' },
+  'vac-031': { direction: 'ontwerp-marketing', role: 'marketeer' },
+  'vac-032': { direction: 'ontwerp-marketing', role: 'marketeer' },
+  'vac-033': { direction: 'projecten-beleid', role: 'projectmanager' },
+  'vac-034': { direction: 'techniek', role: 'monteur' },
+  'vac-035': { direction: 'techniek', role: 'timmerman' },
+  'vac-036': { direction: 'techniek', role: 'monteur' },
+  'vac-037': { direction: 'ict-beheer', role: 'servicedesk' },
+  'vac-038': { direction: 'software', role: 'devops' },
+  'vac-039': { direction: 'software', role: 'developer' },
+  'vac-040': { direction: 'software', role: 'tester' },
+  'vac-041': { direction: 'projecten-beleid', role: 'product-owner' },
+  'vac-042': { direction: 'klantcontact', role: 'receptionist' },
+  'vac-043': { direction: 'facilitair-beveiliging', role: 'schoonmaak' },
+  'vac-044': { direction: 'facilitair-beveiliging', role: 'beveiliger' },
+  'vac-045': { direction: 'zorg', role: 'zorgassistent' },
+  'vac-046': { direction: 'zorg', role: 'fysiotherapeut' },
+  'vac-047': { direction: 'administratie-recht', role: 'juridisch' },
+  'vac-048': { direction: 'projecten-beleid', role: 'beleidsadviseur' },
+  'vac-049': { direction: 'horeca-winkel', role: 'winkel' },
+  'vac-050': { direction: 'horeca-winkel', role: 'winkel' },
+  'vac-051': { direction: 'logistiek', role: 'teamleider-logistiek' },
+  'vac-052': { direction: 'data', role: 'data-engineer' },
+  'vac-053': { direction: 'software', role: 'developer' },
+  'vac-054': { direction: 'onderwijs', role: 'pedagogisch' },
+  'vac-055': { direction: 'klantcontact', role: 'customer-success' },
+  'vac-056': { direction: 'ict-beheer', role: 'servicedesk' },
+  'vac-057': { direction: 'ict-beheer', role: 'applicatiebeheer' },
+  'vac-058': { direction: 'ict-beheer', role: 'systeembeheer' },
+  'vac-059': { direction: 'ict-beheer', role: 'systeembeheer' },
+  'vac-060': { direction: 'techniek', role: 'technicus' },
+  'vac-061': { direction: 'ict-beheer', role: 'applicatiebeheer' },
+  'vac-062': { direction: 'ict-beheer', role: 'security' },
+  'vac-063': { direction: 'administratie-recht', role: 'software-consultant' },
+  'vac-064': { direction: 'techniek', role: 'technicus' },
+  'vac-065': { direction: 'techniek', role: 'technicus' },
+  'vac-066': { direction: 'ict-beheer', role: 'servicedesk' },
+  'vac-067': { direction: 'ict-beheer', role: 'systeembeheer' },
+};
