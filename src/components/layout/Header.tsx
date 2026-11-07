@@ -39,7 +39,7 @@ export function Header({ signedOut = false }: HeaderProps) {
   return (
     <header className={styles.header}>
       <div className={styles.inner}>
-        <Link to={ROUTES.home} className={styles.logoLink} aria-label="Indeed – naar de startpagina">
+        <Link to="/vergelijk" className={styles.logoLink} aria-label="Indeed – naar de versiekeuze (origineel of redesign)">
           <Logo />
         </Link>
 

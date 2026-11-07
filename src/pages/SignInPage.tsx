@@ -39,7 +39,7 @@ export function SignInPage() {
   return (
     <div className={styles.page} data-landing>
       <main className={styles.main}>
-        <Link to={ROUTES.home} className={styles.logo} aria-label="Indeed – naar de startpagina">
+        <Link to="/vergelijk" className={styles.logo} aria-label="Indeed – naar de versiekeuze (origineel of redesign)">
           <Logo />
         </Link>
 

@@ -41,7 +41,7 @@ function RedesignHeader() {
   return (
     <header className={`${baseHeader.header} ${styles.header}`}>
       <div className={`${baseHeader.inner} ${styles.inner}`}>
-        <Link to={R_ROUTES.home} className={baseHeader.logoLink} aria-label="Indeed – naar de startpagina">
+        <Link to="/vergelijk" className={baseHeader.logoLink} aria-label="Indeed – naar de versiekeuze (origineel of redesign)">
           <Logo />
         </Link>
         <nav aria-label="Hoofdmenu" className={styles.nav}>

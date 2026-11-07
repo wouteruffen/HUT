@@ -1,3 +1,4 @@
+import { Link } from 'react-router-dom';
 import { useDocumentTitle } from '../hooks/useDocumentTitle';
 import { ROUTES } from '../lib/searchState';
 import { R_ROUTES } from '../redesign/lib/state';
@@ -28,16 +29,20 @@ export function LauncherPage() {
     <main className={styles.page}>
       <h1 className={styles.title}>Indeed-prototype: versies vergelijken</h1>
       <p className={styles.lead}>
-        Open elke versie in een eigen tabblad. Zoekopdracht, filters, gekozen vacature en opgeslagen vacatures worden per
+        Kies een versie. Wil je ze naast elkaar vergelijken, open ze dan elk in een nieuw tabblad. Zoekopdracht, filters, gekozen vacature en opgeslagen vacatures worden per
         versie apart bewaard.
       </p>
       <ul className={styles.list}>
         {VERSIONS.map((v) => (
           <li key={v.path} className={styles.item}>
-            <a href={v.path} target="_blank" rel="noopener noreferrer" className={styles.link}>
-              {v.label}
-              <span className="visually-hidden"> (opent in een nieuw tabblad)</span>
-            </a>
+            <div className={styles.actions}>
+              <Link to={v.path} className={styles.link}>
+                {v.label}
+              </Link>
+              <a href={v.path} target="_blank" rel="noopener noreferrer" className={styles.newTab}>
+                Open in nieuw tabblad
+              </a>
+            </div>
             <p className={styles.desc}>{v.description}</p>
             <code className={styles.url}>
               {origin}
@@ -47,7 +52,7 @@ export function LauncherPage() {
         ))}
       </ul>
       <p className={styles.note}>
-        Tip: open beide links één keer en wissel daarna met de tabbladen. Het tabblad van het redesign heeft
+        Via het Indeed-logo linksboven kom je altijd terug op deze pagina. Het tabblad van het redesign heeft
         “(redesign)” in de titel.
       </p>
     </main>
