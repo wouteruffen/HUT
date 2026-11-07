@@ -7,9 +7,9 @@ import { PageLayout } from '../components/layout/PageLayout';
 import { SearchBar } from '../components/search/SearchBar';
 import { Logo } from '../components/layout/Logo';
 import { Icon } from '../components/common/Icon';
+import { POPULAR_COLUMNS } from '../data/popular';
 import styles from './LandingPage.module.css';
 
-const POPULAR_SEARCHES = ['Klantenservice', 'Magazijnmedewerker', 'Verpleegkundige', 'Developer', 'Thuiswerken', 'Bijbaan'];
 
 /** Uitgelogde startpagina van het origineel, zoals nl.indeed.com die toont. */
 export function LandingPage() {
@@ -51,13 +51,22 @@ export function LandingPage() {
             <Icon name="chevronDown" size={20} className={popularOpen ? styles.open : undefined} />
           </button>
           {popularOpen && (
-            <ul id="populair" className={styles.popularList}>
-              {POPULAR_SEARCHES.map((q) => (
-                <li key={q}>
-                  <Link to={resultsUrl(withQuery(parseSearchState(new URLSearchParams()), q, ''))}>{q}</Link>
-                </li>
+            <div id="populair" className={styles.columns}>
+              {POPULAR_COLUMNS.map((col) => (
+                <section key={col.title} className={styles.column}>
+                  <h2 className={styles.columnTitle}>{col.title}</h2>
+                  <ul className={styles.popularList}>
+                    {col.items.map((item) => (
+                      <li key={item}>
+                        <Link to={resultsUrl(withQuery(parseSearchState(new URLSearchParams()), col.kind === 'query' ? item : '', col.kind === 'location' ? item : ''))}>
+                          {item}
+                        </Link>
+                      </li>
+                    ))}
+                  </ul>
+                </section>
               ))}
-            </ul>
+            </div>
           )}
         </div>
       </div>
