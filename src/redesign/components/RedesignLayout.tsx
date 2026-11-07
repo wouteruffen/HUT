@@ -2,7 +2,6 @@ import type { ReactNode } from 'react';
 import { Link, Outlet, useLocation } from 'react-router-dom';
 import { SavedJobsProvider } from '../../context/SavedJobsContext';
 import { NOT_AVAILABLE_MESSAGE, useToast } from '../../context/ToastContext';
-import { Icon, type IconName } from '../../components/common/Icon';
 import { Logo } from '../../components/layout/Logo';
 import { Footer } from '../../components/layout/Footer';
 import baseHeader from '../../components/layout/Header.module.css';
@@ -24,13 +23,6 @@ const NAV_ITEMS: { label: string; to?: string; activeOn?: string[] }[] = [
   { label: 'Ontdek wat bij je past', to: R_ROUTES.explore, activeOn: [R_ROUTES.explore, R_ROUTES.direction] },
   { label: 'Bedrijfsreviews' },
   { label: 'Salarischeck' },
-];
-
-const ACCOUNT_ITEMS: { icon: IconName; label: string }[] = [
-  { icon: 'bookmarkSolid', label: 'Mijn vacatures' },
-  { icon: 'chat', label: 'Berichten' },
-  { icon: 'bell', label: 'Meldingen' },
-  { icon: 'person', label: 'Profiel' },
 ];
 
 function RedesignHeader() {
@@ -66,22 +58,6 @@ function RedesignHeader() {
           </ul>
         </nav>
         <div className={baseHeader.actions}>
-          <ul className={baseHeader.account}>
-            {ACCOUNT_ITEMS.map((item) => (
-              <li key={item.label}>
-                <button
-                  type="button"
-                  className={baseHeader.iconButton}
-                  aria-label={item.label}
-                  title={item.label}
-                  onClick={notAvailable}
-                >
-                  <Icon name={item.icon} size={24} />
-                </button>
-              </li>
-            ))}
-          </ul>
-          <span className={baseHeader.divider} aria-hidden="true" />
           <button type="button" className={baseHeader.employers} onClick={notAvailable}>
             Werkgevers / Plaats vacature
           </button>
