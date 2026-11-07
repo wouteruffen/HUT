@@ -3,6 +3,7 @@ import { SavedJobsProvider } from './context/SavedJobsContext';
 import { ToastProvider } from './context/ToastContext';
 import { ROUTES } from './lib/searchState';
 import { HomePage } from './pages/HomePage';
+import { SignInPage } from './pages/SignInPage';
 import { LandingPage } from './pages/LandingPage';
 import { LauncherPage } from './pages/LauncherPage';
 import { NotFoundPage } from './pages/NotFoundPage';
@@ -44,6 +45,7 @@ export function App() {
             <Route path="*" element={<RedesignNotFound />} />
           </Route>
 
+          <Route path={ROUTES.signIn} element={<SignInPage />} />
           <Route path="/vergelijk" element={<LauncherPage />} />
         </Routes>
       </ToastProvider>

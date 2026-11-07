@@ -9,7 +9,7 @@ interface WelcomeHeaderProps {
   onAddTravelTime: () => void;
 }
 
-/** "Welkom, Wouter" met de voorkeurchips van de ingelogde gebruiker. */
+/** "Welkom, Sam" met de voorkeurchips van de ingelogde gebruiker. */
 export function WelcomeHeader({ firstName, minimumMonthlyPay, onPayClick, onAddTravelTime }: WelcomeHeaderProps) {
   return (
     <div className={styles.welcome}>

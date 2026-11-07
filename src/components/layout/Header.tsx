@@ -68,9 +68,9 @@ export function Header({ signedOut = false }: HeaderProps) {
         <div className={styles.actions}>
           {signedOut ? (
             <>
-              <button type="button" className={styles.signIn} onClick={notAvailable}>
+              <Link to={ROUTES.signIn} className={styles.signIn}>
                 Inloggen
-              </button>
+              </Link>
               <span className={styles.divider} aria-hidden="true" />
               <button type="button" className={styles.employers} onClick={notAvailable}>
                 <span className={styles.lang}>NL</span> Land en taal

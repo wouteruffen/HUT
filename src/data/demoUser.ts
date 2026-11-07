@@ -3,7 +3,10 @@
  * Er is geen echte login: het prototype toont altijd deze gebruiker.
  */
 export const DEMO_USER = {
-  firstName: 'Wouter',
+  /** Fictief demo-account (geen echte persoon). */
+  firstName: 'Sam',
+  /** Fictief e-mailadres, getoond op de inlogpagina. */
+  email: 'sam.demo@voorbeeld.nl',
   /** Thuispostcode; vult het locatieveld op de startpagina en is het vertrekpunt voor reistijden. */
   postcode: '9712VG',
   homeCity: 'Groningen',

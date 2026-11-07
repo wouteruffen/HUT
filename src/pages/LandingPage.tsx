@@ -1,9 +1,8 @@
 import { SEARCH_SUGGESTIONS } from '../data/searchSuggestions';
 import { useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
-import { NOT_AVAILABLE_MESSAGE, useToast } from '../context/ToastContext';
 import { useDocumentTitle } from '../hooks/useDocumentTitle';
-import { parseSearchState, resultsUrl, withQuery } from '../lib/searchState';
+import { ROUTES, parseSearchState, resultsUrl, withQuery } from '../lib/searchState';
 import { PageLayout } from '../components/layout/PageLayout';
 import { SearchBar } from '../components/search/SearchBar';
 import { Logo } from '../components/layout/Logo';
@@ -15,7 +14,6 @@ import styles from './LandingPage.module.css';
 /** Uitgelogde startpagina van het origineel, zoals nl.indeed.com die toont. */
 export function LandingPage() {
   const navigate = useNavigate();
-  const { showToast } = useToast();
   const [popularOpen, setPopularOpen] = useState(false);
   useDocumentTitle('Vacatures zoeken');
 
@@ -35,7 +33,7 @@ export function LandingPage() {
           </div>
           <h1 className={styles.title}>Je volgende baan begint hier</h1>
           <p className={styles.text}>Maak een account aan of log in om gepersonaliseerde vacatureaanbevelingen te zien.</p>
-          <button type="button" className={styles.cta} onClick={() => showToast(NOT_AVAILABLE_MESSAGE)}>
+          <button type="button" className={styles.cta} onClick={() => navigate(ROUTES.signIn)}>
             Aan de slag <Icon name="arrowBack" size={20} className={styles.arrow} />
           </button>
         </section>

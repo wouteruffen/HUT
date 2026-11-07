@@ -18,6 +18,7 @@ export const ROUTES = {
   home: '/',
   /** Ingelogde startpagina met "Vacatures voor jou" (vroegere startpagina). */
   feed: '/voor-jou',
+  signIn: '/inloggen',
   results: '/jobs',
   vacancy: '/viewjob',
 } as const;
