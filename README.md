@@ -28,7 +28,7 @@ see [docs/redesign.md](docs/redesign.md) for requirements, decisions, added demo
 
 ## Page states
 
-- **Signed-in homepage** (`/`): "Welkom, Wouter", preference chips and *Vacatures voor jou* next to the detail
+- **Signed-in homepage** (`/voor-jou`, reached via *Aan de slag* → `/inloggen`): "Welkom, Sam" (fictional demo account), preference chips and *Vacatures voor jou* next to the detail
   pane, aligned with the supplied Indeed screenshot. The signed-in look uses static demo data
   (`src/data/demoUser.ts`); there is no real login.
 - **Search results** (`/jobs`) and **vacancy page** (`/viewjob`): fully functional, restyled with the same

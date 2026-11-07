@@ -6,7 +6,7 @@ Branch: `visual-alignment` (baseline stays at tag `baseline-v1` on `main`).
 
 | Reference screenshot | Prototype state | Route |
 | --- | --- | --- |
-| Signed-in personalised homepage ("Welkom, Wouter", "Vacatures voor jou", detail pane) | **Implemented as a separate state**, with static demo data from `src/data/demoUser.ts` | `/` (`?vjk=` = selected vacancy) |
+| Signed-in personalised homepage ("Welkom, Sam" – fictional demo account, "Vacatures voor jou", detail pane) | **Implemented as a separate state**, with static demo data from `src/data/demoUser.ts` | `/voor-jou` (`?vjk=` = selected vacancy) |
 | *(not supplied)* search results with filters | Kept functional; restyled with the same cards, pane and tokens, **not verified** against a reference | `/jobs?q=…&l=…` |
 | *(not supplied)* full vacancy page | Restyled with the same detail components, **not verified** | `/viewjob?jk=…` |
 
