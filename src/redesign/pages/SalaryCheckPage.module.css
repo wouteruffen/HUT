@@ -1,0 +1,249 @@
+/*
+ * Salarischeck, afgestemd op een schermafbeelding van nl.indeed.com/career/salaries
+ * (90% zoom, maten hier omgerekend naar 100%): zoekkaart 1006 px, inhoud 988 px. Titel en kop zijn
+ * zo groot gezet dat ze in Figtree even breed uitvallen als op Indeed.
+ */
+.wrap {
+  width: min(62.875rem, 100% - 2rem);
+  margin: 0 auto;
+}
+
+/* Donkerblauwe band; de zoekkaart steekt er 54 px onderuit. */
+.hero {
+  position: relative;
+}
+
+.hero::before {
+  content: '';
+  position: absolute;
+  inset: 0 0 3.375rem;
+  background: #002970;
+  border-bottom-right-radius: 5rem;
+}
+
+.heroText {
+  position: relative;
+  padding: 3rem 0 0 3.5rem;
+  color: #fff;
+}
+
+.title {
+  font-size: 1.8125rem;
+  font-weight: 700;
+  line-height: 1.25;
+}
+
+.lead {
+  margin-top: 1.125rem;
+  font-size: var(--font-size-sm);
+}
+
+.searchCard {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 473fr) minmax(0, 341fr) auto;
+  gap: 0.5rem;
+  align-items: end;
+  margin-top: 1.4375rem;
+  padding: 1.5rem 3.75rem 1.5rem 1.5rem;
+  background: var(--color-surface);
+  border-radius: 1rem;
+  box-shadow: 0 2px 14px rgba(0, 0, 0, 0.12);
+}
+
+.illustration {
+  position: absolute;
+  top: -4.4375rem;
+  right: 2.125rem;
+  pointer-events: none;
+}
+
+.label {
+  display: block;
+  margin-bottom: 0.25rem;
+  font-weight: 700;
+}
+
+.inputWrap {
+  position: relative;
+}
+
+.input {
+  width: 100%;
+  height: 2.75rem;
+  padding: 0 0.75rem;
+  background: var(--color-surface);
+  border: 1px solid var(--color-text-secondary);
+  border-radius: var(--radius-md);
+}
+
+.input::placeholder {
+  color: var(--color-text-muted);
+}
+
+.input:focus {
+  outline: 2px solid var(--color-focus);
+  outline-offset: -1px;
+}
+
+.withClear {
+  padding-right: 2.75rem;
+}
+
+.clear {
+  position: absolute;
+  top: 50%;
+  right: 0.5rem;
+  display: flex;
+  padding: 0;
+  color: var(--color-text);
+  background: none;
+  border: 0;
+  transform: translateY(-50%);
+}
+
+.submit {
+  height: 2.75rem;
+  padding: 0 1.125rem;
+  color: #fff;
+  font-weight: 700;
+  background: var(--color-primary);
+  border: 0;
+  border-radius: var(--radius-md);
+}
+
+.submit:hover {
+  background: var(--color-primary-hover);
+}
+
+.submit:disabled {
+  background: #99b9ea;
+  cursor: default;
+}
+
+.content {
+  width: min(61.75rem, 100% - 2rem);
+  padding: 3rem 0 4rem;
+}
+
+.sectionTitle {
+  margin-bottom: 1rem;
+  font-size: 1.5625rem;
+  font-weight: 700;
+  line-height: 1.25;
+}
+
+.select {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 20rem;
+  max-width: 100%;
+  height: 2.75rem;
+  padding: 0 0.75rem;
+  text-align: left;
+  background: var(--color-surface);
+  border: 1px solid var(--color-text-secondary);
+  border-radius: var(--radius-md);
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1rem;
+  margin-top: 1.5rem;
+  padding: 0;
+  list-style: none;
+}
+
+.card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  padding: 1rem;
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+}
+
+/*
+ * Tekstkolom van ca. 245 px, met rechts ruimte voor de pijl: dan breken de functietitels op dezelfde
+ * plek af als op Indeed (bijv. "Medewerker Klantenservice / (m/v)").
+ */
+.cardMain {
+  display: flex;
+  flex-direction: column;
+  padding: 0 2.5rem 0 0;
+  text-align: left;
+  background: none;
+  border: 0;
+}
+
+.cardTitle {
+  font-weight: 600;
+}
+
+.salary {
+  margin-top: 0.25rem;
+  color: var(--color-primary);
+  font-weight: 700;
+}
+
+/* Verticaal gecentreerd op de hele kaart, zoals op Indeed. */
+.chevron {
+  position: absolute;
+  top: 50%;
+  right: 1rem;
+  transform: translateY(-50%);
+}
+
+.cardMain:hover .cardTitle {
+  text-decoration: underline;
+}
+
+.vacancies {
+  align-self: flex-start;
+  margin-top: auto;
+  padding-top: 1rem;
+  color: var(--color-text-secondary);
+  font-size: var(--font-size-sm);
+  text-decoration-color: var(--color-border-strong);
+}
+
+.vacancies:hover {
+  color: var(--color-text);
+}
+
+@media (max-width: 900px) {
+  .searchCard {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    padding-right: 1.5rem;
+  }
+
+  .submit {
+    grid-column: 1 / -1;
+  }
+
+  .illustration {
+    display: none;
+  }
+
+  .grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 600px) {
+  .heroText {
+    padding: 2rem 0 0;
+  }
+
+  .searchCard {
+    grid-template-columns: minmax(0, 1fr);
+    padding: 1rem;
+  }
+
+  .grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

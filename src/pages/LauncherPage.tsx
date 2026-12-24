@@ -1,64 +1,62 @@
 import { Link } from 'react-router-dom';
 import { useDocumentTitle } from '../hooks/useDocumentTitle';
-import { R_ROUTES } from '../redesign/lib/state';
+import { VERSIONS } from '../lib/versions';
 import styles from './LauncherPage.module.css';
 
-const VERSIONS = [
-  {
-    label: 'Originele versie openen',
-    description: 'De echte Indeed-website (nl.indeed.com).',
-    path: 'https://nl.indeed.com/',
-  },
-  {
-    label: 'Redesign openen',
-    description: 'Met "Ontdek wat bij je past", zichtbare filters en hulp bij nul resultaten.',
-    path: R_ROUTES.home,
-  },
-];
-
 /**
- * Startpunt voor de onderzoeksleider (geen onderdeel van de geteste schermen).
- * Elke link opent een eigen tabblad, zodat beide versies naast elkaar open blijven.
+ * Startscherm op `/`: altijd eerst kiezen, er wordt geen eerdere keuze onthouden.
+ * Het scherm is in twee helften verdeeld, elk gevuld met een screenshot van die versie en de knop
+ * in het midden. Elke helft is één gewone link (de "knop" is alleen opmaak) en opent de versie in
+ * hetzelfde tabblad: "Voor – Origineel" gaat rechtstreeks naar nl.indeed.com, "Na – Redesign" naar `/redesign`.
  */
 export function LauncherPage() {
-  useDocumentTitle('Versies vergelijken');
-  const origin = window.location.origin;
+  useDocumentTitle('Versiekeuze');
 
   return (
     <main className={styles.page}>
-      <h1 className={styles.title}>Indeed-prototype: versies vergelijken</h1>
-      <p className={styles.lead}>
-        Kies een versie. Wil je ze naast elkaar vergelijken, open ze dan elk in een nieuw tabblad. Zoekopdracht, filters, gekozen vacature en opgeslagen vacatures worden per
-        versie apart bewaard.
-      </p>
-      <ul className={styles.list}>
-        {VERSIONS.map((v) => (
-          <li key={v.path} className={styles.item}>
-            <div className={styles.actions}>
-              {v.path.startsWith('http') ? (
-                <a href={v.path} className={styles.link}>
-                  {v.label}
+      <h1 className={styles.title}>Welke versie wil je bekijken?</h1>
+      <ul className={styles.choices}>
+        {VERSIONS.map((v, i) => {
+          const noteId = `versie-toelichting-${i}`;
+          const content = (
+            <>
+              {v.preview && (
+                <img
+                  className={styles.preview}
+                  src={v.preview}
+                  alt=""
+                  draggable={false}
+                  onError={(e) => {
+                    // Geen kapot-plaatje-icoon: de helft houdt dan zijn effen achtergrond.
+                    e.currentTarget.hidden = true;
+                    if (import.meta.env.DEV) console.warn(`Screenshot ontbreekt of laadt niet: ${v.preview}`);
+                  }}
+                />
+              )}
+              <span className={styles.overlay} aria-hidden="true" />
+              <span className={styles.label}>
+                <span className={styles.button}>{v.label}</span>
+                <span id={noteId} className={styles.note} aria-hidden="true">
+                  {v.note}
+                </span>
+              </span>
+            </>
+          );
+          return (
+            <li key={v.label} className={styles.half}>
+              {'href' in v ? (
+                <a href={v.href} className={styles.link} aria-describedby={noteId}>
+                  {content}
                 </a>
               ) : (
-                <Link to={v.path} className={styles.link}>
-                  {v.label}
+                <Link to={v.path} className={styles.link} aria-describedby={noteId}>
+                  {content}
                 </Link>
               )}
-              <a href={v.path} target="_blank" rel="noopener noreferrer" className={styles.newTab}>
-                Open in nieuw tabblad
-              </a>
-            </div>
-            <p className={styles.desc}>{v.description}</p>
-            <code className={styles.url}>
-              {v.path.startsWith('http') ? v.path : origin + v.path}
-            </code>
-          </li>
-        ))}
+            </li>
+          );
+        })}
       </ul>
-      <p className={styles.note}>
-        Via het Indeed-logo linksboven kom je altijd terug op deze pagina. Het tabblad van het redesign heeft
-        “(redesign)” in de titel.
-      </p>
     </main>
   );
 }

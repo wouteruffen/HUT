@@ -1,6 +1,7 @@
 import { Link, useLocation } from 'react-router-dom';
 import { NOT_AVAILABLE_MESSAGE, useToast } from '../../context/ToastContext';
 import { ROUTES } from '../../lib/searchState';
+import { VERSION_CHOICE_PATH } from '../../lib/versions';
 import { Icon, type IconName } from '../common/Icon';
 import { Logo } from './Logo';
 import styles from './Header.module.css';
@@ -39,7 +40,7 @@ export function Header({ signedOut = false }: HeaderProps) {
   return (
     <header className={styles.header}>
       <div className={styles.inner}>
-        <Link to="/vergelijk" className={styles.logoLink} aria-label="Indeed – naar de versiekeuze (origineel of redesign)">
+        <Link to={VERSION_CHOICE_PATH} className={styles.logoLink} aria-label="Indeed – naar de versiekeuze (origineel of redesign)">
           <Logo />
         </Link>
 

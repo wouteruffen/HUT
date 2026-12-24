@@ -1,0 +1,249 @@
+/*
+ * Bedrijfsreviews, afgestemd op een schermafbeelding van nl.indeed.com/companies
+ * (2560 px breed, 100% zoom): kolom van 960 px. Figtree is iets breder dan Indeed Sans, daarom zijn
+ * titel en kop een fractie kleiner gezet, zodat ze even breed uitvallen als op Indeed.
+ */
+.page {
+  width: min(60rem, 100% - 2rem);
+  margin: 0 auto;
+  padding: 5rem 0 6rem;
+}
+
+.title {
+  font-size: 2.875rem;
+  font-weight: 700;
+  line-height: 1.25;
+  letter-spacing: -0.01em;
+}
+
+.search {
+  margin-top: 0.9rem;
+}
+
+.label {
+  display: block;
+  font-weight: 700;
+}
+
+.searchRow {
+  display: flex;
+  gap: 0.5rem;
+  margin-top: 0.25rem;
+}
+
+.inputWrap {
+  position: relative;
+  flex: 1;
+}
+
+.searchIcon {
+  position: absolute;
+  top: 50%;
+  left: 0.75rem;
+  transform: translateY(-50%);
+  pointer-events: none;
+}
+
+.input {
+  width: 100%;
+  height: 2.75rem;
+  padding: 0 0.75rem 0 2.75rem;
+  background: var(--color-surface);
+  border: 1px solid var(--color-text-secondary);
+  border-radius: var(--radius-md);
+}
+
+.input:focus {
+  outline: 2px solid var(--color-focus);
+  outline-offset: -1px;
+}
+
+.submit {
+  flex: 0 0 18rem;
+  height: 2.75rem;
+  padding: 0 1rem;
+  color: #fff;
+  font-weight: 700;
+  background: var(--color-primary);
+  border: 0;
+  border-radius: var(--radius-md);
+}
+
+.submit:hover {
+  background: var(--color-primary-hover);
+}
+
+.salaryLink {
+  display: inline-block;
+  margin-top: 1.25rem;
+  color: var(--color-primary);
+}
+
+.sectionTitle {
+  margin-top: 3.75rem;
+  font-size: 1.8rem;
+  font-weight: 700;
+  line-height: 1.25;
+}
+
+.companies {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 2.4rem 1.5rem;
+  margin-top: 1.625rem;
+  padding: 0;
+  list-style: none;
+}
+
+.company {
+  display: flex;
+  gap: 1rem;
+}
+
+.logo {
+  display: flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  width: 3rem;
+  height: 3rem;
+  font-size: 1.125rem;
+  font-weight: 700;
+  border-radius: var(--radius-md);
+}
+
+.outlined {
+  background: var(--color-surface);
+  box-shadow: inset 0 0 0 1px #ececec;
+}
+
+.building {
+  fill: #c9c7c5;
+}
+
+.companyName {
+  display: block;
+  padding: 0.25rem 0 0;
+  font-weight: 600;
+  text-align: left;
+  background: none;
+  border: 0;
+}
+
+.companyName:hover {
+  text-decoration: underline;
+}
+
+.rating {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-top: 0.0625rem;
+}
+
+.reviews {
+  padding: 0.1875rem 0 0;
+  color: var(--color-primary);
+  font-size: var(--font-size-sm);
+  background: none;
+  border: 0;
+}
+
+.reviews:hover {
+  text-decoration: underline;
+}
+
+.companyLinks {
+  display: flex;
+  gap: 2rem;
+  margin-top: 0.5625rem;
+  padding: 0;
+  list-style: none;
+}
+
+.companyLinks button {
+  padding: 0;
+  color: var(--color-text-secondary);
+  font-size: var(--font-size-sm);
+  background: none;
+  border: 0;
+}
+
+.companyLinks button:hover {
+  color: var(--color-text);
+  text-decoration: underline;
+}
+
+.rate {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 0.625rem 1.125rem;
+  min-height: 6.875rem;
+  margin-top: 5.75rem;
+  padding: 1rem;
+  background: #e6f5f1;
+}
+
+.rateIllustration {
+  flex: none;
+}
+
+.rateTitle {
+  font-size: var(--font-size-xl);
+  font-weight: 700;
+}
+
+.rateStars {
+  display: flex;
+  gap: 0.5rem;
+  margin-left: -0.5rem;
+  padding: 0.6875rem 0.9375rem;
+  background: var(--color-surface);
+  border-radius: 0.625rem;
+}
+
+.rateStars button {
+  display: flex;
+  padding: 0;
+  color: var(--color-primary);
+  background: none;
+  border: 0;
+}
+
+@media (max-width: 900px) {
+  .title {
+    font-size: 2.25rem;
+  }
+
+  .companies {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 600px) {
+  .page {
+    padding-top: 2.5rem;
+  }
+
+  .title {
+    font-size: 1.75rem;
+  }
+
+  .searchRow {
+    flex-direction: column;
+  }
+
+  .submit {
+    flex-basis: auto;
+  }
+
+  .companies {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .rateIllustration {
+    display: none;
+  }
+}

@@ -64,3 +64,7 @@ main:focus {
     display: none;
   }
 }
+
+.white {
+  background: var(--color-surface);
+}

@@ -16,12 +16,21 @@ npm run build      # type check + production build
 
 One dev server serves both versions:
 
-- **Launcher** (for the moderator, not part of the tested screens): `http://localhost:5173/vergelijk` – two links that
-  each open a version in a new tab.
-- **Original (baseline)**: `http://localhost:5173/` – signed-out Indeed start page (“Je volgende baan begint hier”); the signed-in “Vacatures voor jou” page moved to `/voor-jou`.
+- **Version choice**: `http://localhost:5173/` – always shown first (“Welke versie wil je bekijken?”). The screen is split
+  into two equal halves (stacked on mobile), each one link that opens in the same tab: *Voor – Origineel* goes straight
+  to the real https://nl.indeed.com/, *Na – Redesign* to the local redesign. No choice is remembered. Each half is filled
+  with a real screenshot of its version (top-aligned, not stretched) under a dark overlay that lightens on hover or
+  keyboard focus. Screenshots: `public/previews/origineel.jpg` and `public/previews/redesign.jpg` (about 1200 CSS px
+  wide, taller than wide), set in `src/lib/versions.ts`. If a file is missing, that half stays dark and the dev console
+  warns. nl.indeed.com blocks automated capture, so its screenshot is taken by hand.
+  Every page of both versions has a floating *Terug naar versiekeuze* button (bottom right); the logo also leads
+  back. The browser back button returns from a version to the choice screen and vice versa. The old
+  `/vergelijk` URL redirects to `/`.
+- **Original (baseline)**: `http://localhost:5173/origineel` – signed-out Indeed start page (“Je volgende baan begint hier”); the signed-in “Vacatures voor jou” page moved to `/voor-jou`.
 - **Redesign**: `http://localhost:5173/redesign` – adds *Ontdek wat bij je past* (explore without a job title),
   visible filters (Locatie, Afstand, Uren per week, Dienstverband), active choices with a “what changed” note,
-  comparable vacancy fields and a recovery panel for zero results.
+  comparable vacancy fields and a recovery panel for zero results. *Bedrijfsreviews* (`/redesign/bedrijfsreviews`)
+  and *Salarischeck* (`/redesign/salarischeck`) are rebuilt from Indeed screenshots, not redesigned yet.
 
 Each version keeps its own search, filters, selected vacancy and saved jobs. Redesign code lives in `src/redesign/`;
 see [docs/redesign.md](docs/redesign.md) for requirements, decisions, added demo content and limitations.
@@ -37,7 +46,7 @@ see [docs/redesign.md](docs/redesign.md) for requirements, decisions, added demo
 
 ## Implemented flow
 
-1. **Search** – home page (`/`, location prefilled with the demo postcode 9712VG) or the search bar above the results: *Wat* (functie, trefwoorden of bedrijf) and
+1. **Search** – home page (`/origineel`, location prefilled with the demo postcode 9712VG) or the search bar above the results: *Wat* (functie, trefwoorden of bedrijf) and
    *Waar* (plaats, provincie of ‘op afstand’).
 2. **Browse results** (`/jobs`) – vacancy cards, sort by *relevantie* / *datum*, 15 results per page with pagination.
 3. **Filters** – *Op afstand, Salarisindicatie, Afstand, Type dienstverband, Locatie, Bedrijf, Ervaringsniveau,

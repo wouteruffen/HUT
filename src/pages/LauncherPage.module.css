@@ -1,77 +1,219 @@
+/* Het hele venster, verdeeld in twee even grote helften zonder marge of tussenruimte. */
 .page {
-  max-width: 44rem;
-  margin: 3rem auto;
-  padding: 0 1.5rem;
+  position: relative;
 }
 
+/* Smalle lijn op de naad, zodat twee lichte screenshots niet in elkaar overlopen. */
+.page::after {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 50%;
+  z-index: 1;
+  width: 1px;
+  content: '';
+  background: rgb(255 255 255 / 0.35);
+  pointer-events: none;
+}
+
+/* Vraag op de naad, boven de twee knoppen; klikken gaat erdoorheen naar de helft eronder. */
 .title {
-  font-size: var(--font-size-2xl);
+  position: absolute;
+  top: calc(50% - 7.5rem);
+  left: 50%;
+  z-index: 2;
+  padding: 0.75rem 1.5rem;
+  color: #fff;
+  font-size: 1.75rem;
   font-weight: 700;
+  line-height: 1.25;
+  text-align: center;
+  white-space: nowrap;
+  background: rgb(18 22 33 / 0.85);
+  border-radius: var(--radius-lg);
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.25);
+  transform: translate(-50%, -50%);
+  pointer-events: none;
 }
 
-.lead {
-  margin-top: 0.5rem;
-  color: var(--color-text-secondary);
-}
-
-.list {
+.choices {
   display: grid;
-  gap: 1rem;
-  margin-top: 1.5rem;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  height: 100vh;
+  height: 100dvh;
+  margin: 0;
   padding: 0;
   list-style: none;
 }
 
-.item {
-  padding: 1.25rem;
-  background: var(--color-surface);
-  border: 1px solid var(--color-border-card);
-  border-radius: var(--radius-lg);
+.half {
+  display: flex;
+  min-width: 0;
+  min-height: 0;
 }
 
+/* De hele helft is de link; screenshot en overlay liggen erachter, de knop erbovenop. */
 .link {
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  flex: 1;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  color: #fff;
+  text-decoration: none;
+  background: #1f2433; /* alleen zichtbaar als een screenshot ontbreekt */
+}
+
+/* Vult de helft, bovenaan uitgelijnd (navigatie en hoofdinhoud in beeld), zonder vervorming. */
+.preview {
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: top center;
+  transform-origin: top center;
+  transition: transform 300ms ease;
+}
+
+.overlay {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background-color: rgb(18 22 33 / 0.5);
+  transition: background-color 300ms ease;
+}
+
+.label {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 1rem;
+}
+
+/* Ziet eruit als de primaire knop van de app, maar is geen apart element om op te klikken. */
+.button {
   display: inline-flex;
   align-items: center;
-  min-height: 2.75rem;
-  padding: 0 1.25rem;
-  color: #fff;
+  justify-content: center;
+  min-width: 15.5rem;
+  min-height: 3.5rem;
+  padding: 0 1.75rem;
+  font-size: var(--font-size-lg);
   font-weight: 700;
-  text-decoration: none;
   background: var(--color-primary);
   border-radius: var(--radius-md);
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.35);
+  transition: background-color 300ms ease;
 }
 
-.link:hover {
+/* Eigen donkere ondergrond, zodat de tekst ook leesbaar blijft als de overlay lichter wordt. */
+.note {
+  padding: 0.25rem 0.75rem;
+  font-size: var(--font-size-sm);
+  font-weight: 600;
+  background: rgb(0 0 0 / 0.6);
+  border-radius: var(--radius-pill);
+}
+
+/* Focusrand binnen de helft (er is geen marge eromheen), wit met blauw: zichtbaar op elke achtergrond. */
+.link:focus-visible {
+  outline: none;
+}
+
+.link:focus-visible::after {
+  position: absolute;
+  inset: 0.625rem;
+  content: '';
+  border: 3px solid #fff;
+  border-radius: var(--radius-lg);
+  box-shadow: 0 0 0 3px var(--color-focus);
+  pointer-events: none;
+}
+
+/* Hover en toetsenbordfocus: lichtere overlay en iets inzoomen. Knop en indeling bewegen niet. */
+.link:focus-visible .overlay,
+.link:active .overlay {
+  background-color: rgb(18 22 33 / 0.15);
+}
+
+.link:focus-visible .preview,
+.link:active .preview {
+  transform: scale(1.03);
+}
+
+.link:focus-visible .button,
+.link:active .button {
   background: var(--color-primary-hover);
 }
 
-.desc {
-  margin-top: 0.5rem;
+/* Alleen op apparaten die echt kunnen hoveren, zodat een tik op touch geen 'blijvende' hover geeft. */
+@media (hover: hover) {
+  .link:hover .overlay {
+    background-color: rgb(18 22 33 / 0.15);
+  }
+
+  .link:hover .preview {
+    transform: scale(1.03);
+  }
+
+  .link:hover .button {
+    background: var(--color-primary-hover);
+  }
 }
 
-.url {
-  display: block;
-  margin-top: 0.25rem;
-  color: var(--color-text-secondary);
-  font-size: var(--font-size-sm);
-  word-break: break-all;
+/* Touch: geen hover, dus het voorbeeld standaard al wat lichter. */
+@media (hover: none) {
+  .overlay {
+    background-color: rgb(18 22 33 / 0.42);
+  }
 }
 
-.note {
-  margin-top: 1.5rem;
-  color: var(--color-text-secondary);
-  font-size: var(--font-size-sm);
+/* Geen zoom; de overlay wordt nog wel lichter. */
+@media (prefers-reduced-motion: reduce) {
+  .preview {
+    transition: none;
+  }
+
+  .link:hover .preview,
+  .link:focus-visible .preview,
+  .link:active .preview {
+    transform: none;
+  }
 }
 
-.actions {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 0.5rem 1.25rem;
-}
+/* Mobiel: de helften onder elkaar, de vraag op de naad ertussen. */
+@media (max-width: 720px) {
+  .page::after {
+    top: 50%;
+    right: 0;
+    bottom: auto;
+    left: 0;
+    width: auto;
+    height: 1px;
+  }
 
-.newTab {
-  color: var(--color-link);
-  font-size: var(--font-size-sm);
-  font-weight: 700;
+  .title {
+    top: 50%;
+    width: max-content;
+    max-width: calc(100% - 2rem);
+    padding: 0.5rem 1rem;
+    font-size: var(--font-size-lg);
+    white-space: normal;
+  }
+
+  .choices {
+    grid-template-columns: 1fr;
+    grid-template-rows: repeat(2, minmax(0, 1fr));
+  }
+
+  .button {
+    min-width: 12.5rem;
+    min-height: 3rem;
+    padding: 0 1.5rem;
+  }
 }

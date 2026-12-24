@@ -15,7 +15,8 @@ export interface SearchState extends SearchCriteria {
 }
 
 export const ROUTES = {
-  home: '/',
+  /** Uitgelogde startpagina van het origineel (`/` is de versiekeuze). */
+  home: '/origineel',
   /** Ingelogde startpagina met "Vacatures voor jou" (vroegere startpagina). */
   feed: '/voor-jou',
   signIn: '/inloggen',

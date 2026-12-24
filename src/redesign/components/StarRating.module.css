@@ -1,0 +1,21 @@
+.stars {
+  display: inline-flex;
+  color: var(--color-text);
+}
+
+.star {
+  position: relative;
+  display: inline-block;
+}
+
+.star svg {
+  display: block;
+}
+
+.fill {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  overflow: hidden;
+}

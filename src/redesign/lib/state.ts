@@ -23,6 +23,9 @@ export const R_ROUTES = {
   direction: '/redesign/ontdek/richting',
   results: '/redesign/vacatures',
   vacancy: '/redesign/vacature',
+  /** Nagebouwd van Indeed, nog niet herontworpen. */
+  companies: '/redesign/bedrijfsreviews',
+  salaries: '/redesign/salarischeck',
 } as const;
 
 export type RFilters = Partial<Record<RFilterId, string[]>>;

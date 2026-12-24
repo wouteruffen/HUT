@@ -5,12 +5,13 @@ vanuit één `npm run dev`.
 
 | Wat | URL |
 | --- | --- |
-| Startpagina voor de onderzoeksleider (links naar beide versies, elk in een nieuw tabblad) | `http://localhost:5173/vergelijk` |
-| Origineel (baseline, ongewijzigd) | `http://localhost:5173/` (+ `/jobs`, `/viewjob`) |
+| Versiekeuze (altijd eerst; scherm in twee helften, elk gevuld met een screenshot: *Voor – Origineel* opent de echte https://nl.indeed.com/, *Na – Redesign* het lokale redesign, beide in hetzelfde tabblad) | `http://localhost:5173/` |
+| Origineel (baseline, ongewijzigd) | `http://localhost:5173/origineel` (+ `/voor-jou`, `/inloggen`, `/jobs`, `/viewjob`) |
 | Redesign | `http://localhost:5173/redesign` |
 | Redesign – Ontdek wat bij je past | `/redesign/ontdek` (stap 1–3 vragen, stap 4 suggesties) |
 | Redesign – uitleg bij een richting | `/redesign/ontdek/richting?id=zorg` |
 | Redesign – resultaten / vacature | `/redesign/vacatures`, `/redesign/vacature?jk=…` |
+| Redesign – Bedrijfsreviews / Salarischeck (nagebouwd van Indeed, nog niet herontworpen) | `/redesign/bedrijfsreviews`, `/redesign/salarischeck` |
 
 ## Scheiding tussen de versies
 
@@ -76,4 +77,9 @@ URL-status (heen en terug, ongeldige waarden).
 - De verkenantwoorden worden alleen in de URL bewaard (geen account/profiel).
 - Afstand blijft hemelsbreed tussen plaatscentra (zoals in het origineel); een “op afstand”-vacature heeft geen plaats.
 - Solliciteren, bedrijfspagina's en accountfuncties tonen een melding (zoals in het origineel).
+- *Bedrijfsreviews* en *Salarischeck* zijn nagebouwd van schermafbeeldingen van nl.indeed.com (december 2026), nog
+  zonder herontwerp. Bedrijfsnamen, scores, aantallen reviews en salarissen komen van die schermafbeeldingen
+  (`src/redesign/data/companies.ts`, `src/redesign/data/salaries.ts`); de bedrijfslogo's zijn plaatsvervangers
+  (letter in de huisstijlkleur). Zoeken, bedrijfspagina's, beoordelen, de sectorkeuze en salarispagina's tonen een
+  melding; *Vacatures* op Salarischeck opent de zoekresultaten van het redesign voor die functie.
 - Het origineel kent geen “Ontdek”-route; in de vergelijking gaat het dus om het hele redesign tegenover de baseline.

@@ -6,6 +6,7 @@ import { Logo } from '../../components/layout/Logo';
 import { Footer } from '../../components/layout/Footer';
 import baseHeader from '../../components/layout/Header.module.css';
 import pageStyles from '../../components/layout/PageLayout.module.css';
+import { VERSION_CHOICE_PATH } from '../../lib/versions';
 import { R_ROUTES } from '../lib/state';
 import styles from './RedesignLayout.module.css';
 
@@ -21,8 +22,8 @@ export function RedesignRoot() {
 const NAV_ITEMS: { label: string; to?: string; activeOn?: string[] }[] = [
   { label: 'Vacatures zoeken', to: R_ROUTES.home, activeOn: [R_ROUTES.home, R_ROUTES.results, R_ROUTES.vacancy] },
   { label: 'Ontdek wat bij je past', to: R_ROUTES.explore, activeOn: [R_ROUTES.explore, R_ROUTES.direction] },
-  { label: 'Bedrijfsreviews' },
-  { label: 'Salarischeck' },
+  { label: 'Bedrijfsreviews', to: R_ROUTES.companies, activeOn: [R_ROUTES.companies] },
+  { label: 'Salarischeck', to: R_ROUTES.salaries, activeOn: [R_ROUTES.salaries] },
 ];
 
 function RedesignHeader() {
@@ -33,7 +34,7 @@ function RedesignHeader() {
   return (
     <header className={`${baseHeader.header} ${styles.header}`}>
       <div className={`${baseHeader.inner} ${styles.inner}`}>
-        <Link to="/vergelijk" className={baseHeader.logoLink} aria-label="Indeed – naar de versiekeuze (origineel of redesign)">
+        <Link to={VERSION_CHOICE_PATH} className={baseHeader.logoLink} aria-label="Indeed – naar de versiekeuze (origineel of redesign)">
           <Logo />
         </Link>
         <nav aria-label="Hoofdmenu" className={styles.nav}>
@@ -75,9 +76,16 @@ function RedesignHeader() {
   );
 }
 
-export function RedesignLayout({ children, decorated = false }: { children: ReactNode; decorated?: boolean }) {
+interface RedesignLayoutProps {
+  children: ReactNode;
+  decorated?: boolean;
+  /** Witte pagina in plaats van de lichtgrijze achtergrond (zoals Bedrijfsreviews en Salarischeck op Indeed). */
+  white?: boolean;
+}
+
+export function RedesignLayout({ children, decorated = false, white = false }: RedesignLayoutProps) {
   return (
-    <div className={pageStyles.page}>
+    <div className={`${pageStyles.page} ${white ? styles.white : ''}`}>
       {decorated && <div className={pageStyles.circle} aria-hidden="true" />}
       <a href="#hoofdinhoud" className={styles.skip}>
         Direct naar de inhoud

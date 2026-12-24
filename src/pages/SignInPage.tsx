@@ -4,6 +4,7 @@ import { DEMO_USER } from '../data/demoUser';
 import { NOT_AVAILABLE_MESSAGE, useToast } from '../context/ToastContext';
 import { useDocumentTitle } from '../hooks/useDocumentTitle';
 import { ROUTES } from '../lib/searchState';
+import { VERSION_CHOICE_PATH } from '../lib/versions';
 import { Logo } from '../components/layout/Logo';
 import { Icon } from '../components/common/Icon';
 import styles from './SignInPage.module.css';
@@ -39,7 +40,7 @@ export function SignInPage() {
   return (
     <div className={styles.page} data-landing>
       <main className={styles.main}>
-        <Link to="/vergelijk" className={styles.logo} aria-label="Indeed – naar de versiekeuze (origineel of redesign)">
+        <Link to={VERSION_CHOICE_PATH} className={styles.logo} aria-label="Indeed – naar de versiekeuze (origineel of redesign)">
           <Logo />
         </Link>
 
