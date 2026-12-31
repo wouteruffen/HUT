@@ -1,0 +1,33 @@
+.wrap {
+  display: flex;
+  justify-content: center;
+  margin: 2.5rem 0 1rem;
+}
+
+/* Breedte vast, hoogte volgt: verhoudingen en kleuren van het bestand blijven intact. */
+.image {
+  display: block;
+  width: 15rem;
+  max-width: 60%;
+  height: auto;
+}
+
+.wordmark {
+  --logo-size: 5rem;
+  display: block;
+  line-height: 1;
+}
+
+@media (max-width: 720px) {
+  .wrap {
+    margin: 1.75rem 0 0.75rem;
+  }
+
+  .image {
+    width: 10.5rem;
+  }
+
+  .wordmark {
+    --logo-size: 3.5rem;
+  }
+}

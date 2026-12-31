@@ -1,9 +1,10 @@
+/* Alle maten in em, zodat het logo via --logo-size groter kan zonder van vorm te veranderen. */
 .logo {
   position: relative;
   display: inline-block;
-  padding-top: 0.25rem;
+  padding-top: 0.1143em;
   color: var(--color-logo);
-  font-size: 2.1875rem;
+  font-size: var(--logo-size, 2.1875rem);
   font-weight: 700;
   line-height: 1;
   letter-spacing: -0.045em;
@@ -11,8 +12,8 @@
 
 .arc {
   position: absolute;
-  top: -0.125rem;
-  left: -0.3125rem;
-  width: 1.125rem;
+  top: -0.0571em;
+  left: -0.1429em;
+  width: 0.5143em;
   height: auto;
 }

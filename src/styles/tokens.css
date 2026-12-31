@@ -24,6 +24,7 @@
   --color-border-card: #d4d2d0;
   --color-border-strong: #949494;
   --color-border-hover: #2d2d2d;
+  --color-border-field: #767676; /* zoekbalk en grote panelen */
   --color-header-border: #efeeec;
   --color-hero: #e8efff;
 
@@ -60,6 +61,7 @@
   --radius-md: 0.5rem;
   --radius-lg: 0.75rem;
   --radius-pill: 999px;
+  --radius-panel: 0.875rem; /* zoekbalk en grote panelen */
 
   --shadow-dropdown: 0 4px 16px rgba(0, 0, 0, 0.18);
   --shadow-search: 0 2px 3px rgba(0, 0, 0, 0.12);
