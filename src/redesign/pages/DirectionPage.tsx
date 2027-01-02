@@ -1,80 +1,80 @@
-import { Link, useNavigate, useSearchParams } from 'react-router-dom';
-import { VACANCIES } from '../../data/vacancies';
+import { Link, useSearchParams } from 'react-router-dom';
 import { useDocumentTitle } from '../../hooks/useDocumentTitle';
-import { useVacancyActions } from '../../hooks/useVacancyActions';
-import { formatCount } from '../../lib/format';
-import { Icon } from '../../components/common/Icon';
 import { getDirection } from '../data/directions';
+import { entryRank } from '../data/entry';
+import { R_VACANCIES } from '../data/vacancies';
+import { Breadcrumbs } from '../components/Breadcrumbs';
+import { ExampleVacancies } from '../components/ExampleVacancies';
 import { RedesignLayout } from '../components/RedesignLayout';
-import { RedesignCard } from '../components/RedesignCard';
+import { RoleCard } from '../components/RoleCard';
+import { SectorLinks } from '../components/SectorLinks';
+import { VacancyCta } from '../components/VacancyCta';
 import { REDESIGN_TITLE_SUFFIX } from '../hooks/useRedesignState';
+import { sectorsForDirection } from '../lib/catalog';
 import { describeDirection, vacanciesInDirection } from '../lib/suggest';
 import {
-  EMPTY_STATE,
-  R_ROUTES,
-  directionResultsUrl,
-  directionUrl,
+  EMPTY_PRACTICAL,
+  RESULT_STEP,
+  catalogUrl,
+  directionResultsState,
   exploreUrl,
+  hasPractical,
   hasPrefs,
-  parsePrefs,
-  vacancyUrl,
-  withDirection,
+  originLink,
+  parseJourney,
+  resultsUrl,
 } from '../lib/state';
+import { AlternativeItem, FooterNote } from './ExplorePage';
 import styles from './explore.module.css';
 
-const EXAMPLE_COUNT = 3;
-
-/** Uitleg over één richting: werkzaamheden, opleiding, functies en verschillen (R02, R03). */
+/** Uitleg over één vakgebied: werkdag, functies, sectoren, vacatures en verschillen (R02, R03). */
 export function DirectionPage() {
   const [params] = useSearchParams();
-  const navigate = useNavigate();
-  const actions = useVacancyActions();
-  const prefs = parsePrefs(params);
+  const journey = parseJourney(params);
+  const { prefs, practical } = journey;
   const direction = getDirection(params.get('id') ?? undefined);
-  useDocumentTitle(direction ? `Richting: ${direction.name}` : 'Richting niet gevonden', REDESIGN_TITLE_SUFFIX);
+  useDocumentTitle(direction ? `Vakgebied: ${direction.name}` : 'Vakgebied niet gevonden', REDESIGN_TITLE_SUFFIX);
 
   if (!direction) {
     return (
       <RedesignLayout>
         <div className={styles.page}>
-          <h1 className={styles.title}>Deze richting bestaat niet.</h1>
-          <p>
-            <Link to={exploreUrl(prefs)}>Terug naar Ontdek wat bij je past</Link>
+          <h1 className={styles.title}>Dit vakgebied bestaat niet.</h1>
+          <p className={styles.lead}>
+            <Link to={catalogUrl('', undefined, journey)}>Bekijk alle vakgebieden</Link>
           </p>
         </div>
       </RedesignLayout>
     );
   }
 
-  const suggestion = describeDirection(direction, prefs, VACANCIES);
-  const vacancies = vacanciesInDirection(VACANCIES, direction.id).sort((a, b) => a.postedDaysAgo - b.postedDaysAgo);
-  const listState = withDirection({ ...EMPTY_STATE, prefs }, direction.id);
-  const exampleHref = (id: string) => `${vacancyUrl(listState, id)}&van=richting`;
+  const suggestion = describeDirection(direction, prefs, R_VACANCIES);
+  const roles = [...direction.roles].sort((a, b) => entryRank(a.entry) - entryRank(b.entry));
 
   return (
     <RedesignLayout>
       <div className={styles.page}>
-        <Link to={exploreUrl(prefs, 4)} className={styles.backLink}>
-          <Icon name="arrowBack" size={20} />
-          {hasPrefs(prefs) ? 'Terug naar je suggesties' : 'Terug naar Ontdek wat bij je past'}
-        </Link>
+        <Breadcrumbs trail={[originLink(journey)]} current={direction.name} />
 
         <header className={styles.directionHeader}>
-          <p className={styles.eyebrow}>Richting</p>
+          <p className={styles.eyebrow}>Vakgebied</p>
           <h1 className={styles.title}>{direction.name}</h1>
           <p className={styles.lead}>{direction.summary}</p>
-          {suggestion.reasons.length > 0 && (
-            <p className={styles.reasonBox}>
-              <strong>Waarom deze richting: </strong>
-              {suggestion.reasons.join(' ')}
-            </p>
+          {(suggestion.reasons.length > 0 || suggestion.caution) && (
+            <div className={styles.reasonBox}>
+              <h2>Hoe dit aansluit bij je antwoorden</h2>
+              <ul>
+                {suggestion.reasons.map((r) => (
+                  <li key={r}>{r}</li>
+                ))}
+                {suggestion.caution && <li>{suggestion.caution}</li>}
+              </ul>
+            </div>
           )}
           <div className={styles.headerActions}>
-            <Link to={directionResultsUrl(direction.id, prefs)} className={styles.next}>
-              Bekijk vacatures ({formatCount(vacancies.length, 'vacature', 'vacatures')})
-            </Link>
-            <Link to={exploreUrl(prefs, 1)} className={styles.back}>
-              Pas je voorkeuren aan
+            <VacancyCta journey={journey} results={(j) => directionResultsState(direction.id, j)} />
+            <Link to={exploreUrl(prefs, practical, hasPrefs(prefs) ? RESULT_STEP : 1)} className={styles.back}>
+              {hasPrefs(prefs) ? 'Bekijk of wijzig je antwoorden' : 'Ontdek of dit bij je past'}
             </Link>
           </div>
         </header>
@@ -91,89 +91,56 @@ export function DirectionPage() {
           <section className={styles.infoBox}>
             <h2>Welke opleiding of ervaring heb je nodig?</h2>
             <p>{direction.education}</p>
-            {suggestion.educationFitCount !== undefined && (
-              <p className={styles.fitNote}>
-                {suggestion.educationFitCount} van de {vacancies.length} vacatures vragen geen hoger niveau dan je opleiding.
-              </p>
-            )}
           </section>
         </div>
 
         <section className={styles.block} aria-labelledby="functies">
           <h2 id="functies" className={styles.blockTitle}>
-            Functies binnen deze richting en hoe ze verschillen
+            Voorbeelden van functies
           </h2>
+          <p className={styles.blockIntro}>
+            Dit zijn functies, geen vacatures. Functies waarin je het makkelijkst kunt beginnen, staan vooraan.
+          </p>
           <ul className={styles.roles}>
-            {direction.roles.map((r) => (
-              <li key={r.id} className={styles.role}>
-                <h3>{r.name}</h3>
-                <p>{r.does}</p>
-                <dl>
-                  <dt>Opleiding</dt>
-                  <dd>{r.education}</dd>
-                  <dt>Verschil</dt>
-                  <dd>{r.differs}</dd>
-                </dl>
+            {roles.map((r) => (
+              <li key={r.id}>
+                <RoleCard role={r} journey={journey} />
               </li>
             ))}
           </ul>
         </section>
 
-        <section className={styles.block} aria-labelledby="voorbeelden">
-          <h2 id="voorbeelden" className={styles.blockTitle}>
-            Voorbeeldvacatures
+        <section className={styles.block} aria-labelledby="sectoren">
+          <h2 id="sectoren" className={styles.blockTitle}>
+            In welke sectoren kun je dit werk doen?
           </h2>
-          <ul className={styles.examples}>
-            {vacancies.slice(0, EXAMPLE_COUNT).map((v) => (
-              <li key={v.id}>
-                <RedesignCard
-                  vacancy={v}
-                  href={exampleHref(v.id)}
-                  headingLevel={3}
-                  saved={actions.isSaved(v.id)}
-                  onActivate={() => navigate(exampleHref(v.id))}
-                  onToggleSave={actions.toggleSave}
-                />
-              </li>
-            ))}
-          </ul>
-          {vacancies.length > EXAMPLE_COUNT && (
-            <Link to={directionResultsUrl(direction.id, prefs)} className={styles.moreLink}>
-              Bekijk alle {vacancies.length} vacatures in deze richting
-            </Link>
-          )}
+          <p className={styles.blockIntro}>Een sector is het soort organisatie waar je werkt. Hetzelfde werk komt vaak in meerdere sectoren voor.</p>
+          <SectorLinks
+            sectors={sectorsForDirection(direction, R_VACANCIES, journey)}
+            filtered={hasPractical(practical)}
+            href={(id) => resultsUrl(directionResultsState(direction.id, journey, id))}
+          />
         </section>
+
+        <ExampleVacancies
+          vacancies={vacanciesInDirection(R_VACANCIES, direction.id)}
+          journey={journey}
+          from="vakgebied"
+          moreHref={resultsUrl(directionResultsState(direction.id, { ...journey, practical: EMPTY_PRACTICAL }))}
+        />
 
         <section className={styles.block} aria-labelledby="verwant">
           <h2 id="verwant" className={styles.blockTitle}>
-            Past dit niet helemaal? Verwante richtingen
+            Past dit niet helemaal? Verwante vakgebieden
           </h2>
           <ul className={styles.altList}>
-            {direction.related.map((r) => {
-              const other = getDirection(r.id);
-              if (!other) return null;
-              return (
-                <li key={r.id}>
-                  <div>
-                    <Link to={directionUrl(r.id, prefs)} className={styles.altName}>
-                      {other.name}
-                    </Link>
-                    <span className={styles.altDiff}>Verschil: {r.difference}</span>
-                  </div>
-                  <Link to={directionResultsUrl(r.id, prefs)} className={styles.altVacancies}>
-                    Bekijk vacatures
-                  </Link>
-                </li>
-              );
-            })}
+            {direction.related.map((r) => (
+              <AlternativeItem key={r.id} id={r.id} difference={r.difference} journey={journey} />
+            ))}
           </ul>
         </section>
 
-        <p className={styles.footerNote}>
-          Liever zelf zoeken? <Link to={R_ROUTES.home}>Vacatures zoeken</Link>
-          <br />
-          De uitleg bij richtingen en functies is algemeen en vereenvoudigd, opgesteld voor dit prototype.
-        </p>
+        <FooterNote />
       </div>
     </RedesignLayout>
   );

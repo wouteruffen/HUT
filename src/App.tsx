@@ -14,7 +14,9 @@ import { VacancyPage } from './pages/VacancyPage';
 import { RedesignRoot } from './redesign/components/RedesignLayout';
 import { DirectionPage } from './redesign/pages/DirectionPage';
 import { CompanyReviewsPage } from './redesign/pages/CompanyReviewsPage';
+import { CatalogPage } from './redesign/pages/CatalogPage';
 import { ExplorePage } from './redesign/pages/ExplorePage';
+import { RolePage } from './redesign/pages/RolePage';
 import { SalaryCheckPage } from './redesign/pages/SalaryCheckPage';
 import { RedesignHome } from './redesign/pages/RedesignHome';
 import { RedesignNotFound } from './redesign/pages/RedesignNotFound';
@@ -30,7 +32,8 @@ import { RedesignVacancyPage } from './redesign/pages/RedesignVacancyPage';
  */
 export function App() {
   return (
-    <BrowserRouter>
+    // Keuzes staan in de URL: verwerk ze direct, zodat een aangevinkt vakje niet even terugspringt.
+    <BrowserRouter useTransitions={false}>
       <ToastProvider>
         <Routes>
           <Route path={VERSION_CHOICE_PATH} element={<LauncherPage />} />
@@ -49,6 +52,8 @@ export function App() {
               <Route index element={<RedesignHome />} />
               <Route path="ontdek" element={<ExplorePage />} />
               <Route path="ontdek/richting" element={<DirectionPage />} />
+              <Route path="ontdek/functie" element={<RolePage />} />
+              <Route path="vakgebieden" element={<CatalogPage />} />
               <Route path="vacatures" element={<RedesignSearchPage />} />
               <Route path="vacature" element={<RedesignVacancyPage />} />
               <Route path="bedrijfsreviews" element={<CompanyReviewsPage />} />

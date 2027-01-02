@@ -1,4 +1,4 @@
-/* Gedeelde stijlen voor startpagina, verkenroute en richtingpagina van het redesign. */
+/* Gedeelde stijlen voor startpagina, keuzehulp, vakgebieden en functies van het redesign. */
 
 .page,
 .home {
@@ -14,7 +14,7 @@
 }
 
 .eyebrow {
-  color: var(--color-primary);
+  color: var(--color-text-secondary);
   font-size: var(--font-size-sm);
   font-weight: 700;
 }
@@ -43,15 +43,15 @@
 /* ---------- Knoppen ---------- */
 
 .next,
-.back,
-.skip {
+.back {
   display: inline-flex;
   align-items: center;
   justify-content: center;
   min-height: 2.75rem;
-  padding: 0 1.25rem;
+  padding: 0.25rem 1.25rem;
   font-size: var(--font-size-md);
   font-weight: 700;
+  text-align: center;
   text-decoration: none;
   border-radius: var(--radius-md);
 }
@@ -59,7 +59,7 @@
 .next {
   color: #fff;
   background: var(--color-primary);
-  border: 0;
+  border: 1px solid var(--color-primary);
 }
 
 .next:hover {
@@ -67,29 +67,22 @@
 }
 
 .back {
-  color: var(--color-primary);
+  color: var(--color-text);
   background: var(--color-surface);
-  border: 1px solid var(--color-primary);
+  border: 1px solid var(--color-border-field);
 }
 
 .back:hover {
-  background: var(--color-badge-apply-bg);
-}
-
-.skip {
-  color: var(--color-text);
   background: var(--color-surface-muted);
-  border: 1px solid var(--color-border-card);
-}
-
-.skip:hover {
-  background: var(--color-border);
+  border-color: var(--color-border-hover);
 }
 
 .linkButton {
+  min-height: 2.75rem;
   padding: 0.25rem 0;
   color: var(--color-link);
   font-weight: 700;
+  text-align: left;
   text-decoration: underline;
   background: none;
   border: 0;
@@ -103,20 +96,48 @@
 }
 
 .progress {
-  display: flex;
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
   gap: 0.375rem;
-  margin: 0.5rem 0 1rem;
+  margin: 0.25rem 0 1rem;
+  padding: 0;
+  list-style: none;
 }
 
 .progressStep {
-  flex: 1;
-  height: 0.375rem;
-  background: var(--color-border);
-  border-radius: var(--radius-pill);
+  display: flex;
+  align-items: center;
+  width: 100%;
+  min-height: 2.75rem;
+  padding: 0;
+  color: var(--color-text-secondary);
+  font-size: var(--font-size-sm);
+  text-align: left;
+  background: none;
+  border: 0;
+  border-bottom: 4px solid var(--color-border-card);
+}
+
+.progressStep:hover {
+  color: var(--color-text);
+  border-bottom-color: var(--color-border-hover);
+}
+
+.progressLabel {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
 }
 
 .progressDone {
-  background: var(--color-primary);
+  color: var(--color-text);
+}
+
+.progressCurrent,
+.progressCurrent:hover {
+  color: var(--color-text);
+  font-weight: 700;
+  border-bottom-color: var(--color-primary);
 }
 
 .question {
@@ -149,7 +170,7 @@
 
 .grid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(17rem, 1fr));
+  grid-template-columns: repeat(auto-fill, minmax(min(17rem, 100%), 1fr));
   gap: 0.625rem;
 }
 
@@ -201,54 +222,94 @@
 .nav {
   display: flex;
   flex-wrap: wrap;
-  justify-content: space-between;
+  align-items: center;
   gap: 0.75rem;
   margin-top: 1.5rem;
 }
 
-.navRight {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.75rem;
+.navNext {
+  min-width: 11rem;
+  margin-left: auto;
 }
 
 .skipAll {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.25rem;
   margin-top: 1rem;
   font-size: var(--font-size-sm);
+}
+
+.skipAll .linkButton {
   text-align: center;
+}
+
+.skipAll a,
+.resume a,
+.alsoIn a {
+  color: var(--color-link);
+  font-weight: 700;
+}
+
+.answerStatus:not(:empty) {
+  margin-top: 0.75rem;
+}
+
+.resume {
+  margin-bottom: 1rem;
+  padding: 0.75rem 1rem;
+  background: var(--color-surface);
+  border: 1px solid var(--color-border-card);
+  border-radius: var(--radius-md);
+}
+
+.practicalGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(17rem, 100%), 1fr));
+  gap: 1.25rem;
+  align-items: start;
+  margin-bottom: 1.25rem;
 }
 
 /* ---------- Suggesties ---------- */
 
-.basis {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
-  gap: 0.75rem 1.5rem;
-  margin: 1rem 0 1.25rem;
-  padding: 0.875rem 1rem;
+.answers {
+  margin: 1.25rem 0;
+  padding: 1rem 1.25rem;
   background: var(--color-surface);
-  border: 1px solid var(--color-border);
+  border: 1px solid var(--color-border-card);
   border-radius: var(--radius-lg);
 }
 
-.basis p {
-  flex: 1 1 24rem;
-}
-
-.adjust {
-  min-height: 2.75rem;
-  padding: 0 1rem;
-  color: var(--color-primary);
+.answersTitle {
+  font-size: var(--font-size-md);
   font-weight: 700;
-  background: var(--color-surface);
-  border: 1px solid var(--color-primary);
-  border-radius: var(--radius-md);
 }
 
-.adjust:hover {
-  background: var(--color-badge-apply-bg);
+.answerList {
+  margin: 0;
+}
+
+.answer {
+  display: grid;
+  grid-template-columns: 7rem minmax(0, 1fr) auto;
+  gap: 1rem;
+  align-items: center;
+  border-bottom: 1px solid var(--color-border);
+}
+
+.answer dt {
+  color: var(--color-text-secondary);
+  font-size: var(--font-size-sm);
+}
+
+.answer dd {
+  margin: 0;
+}
+
+.answer .noAnswer {
+  color: var(--color-text-secondary);
 }
 
 .rejected {
@@ -313,12 +374,19 @@
 
 .cards {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(19rem, 1fr));
+  grid-template-columns: repeat(auto-fill, minmax(min(19rem, 100%), 1fr));
   gap: 1rem;
 }
 
 .others {
+  display: grid;
+  gap: 1rem;
+  justify-items: start;
   margin-top: 1.5rem;
+}
+
+.others .fieldGrid {
+  width: 100%;
 }
 
 .othersToggle {
@@ -334,22 +402,6 @@
   background: var(--color-surface-muted);
 }
 
-.othersList {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(19rem, 1fr));
-  gap: 0.5rem;
-  margin-top: 0.75rem;
-  padding: 0;
-  list-style: none;
-}
-
-.othersList li {
-  padding: 0.75rem 1rem;
-  background: var(--color-surface);
-  border: 1px solid var(--color-border);
-  border-radius: var(--radius-md);
-}
-
 .footerNote {
   margin-top: 2rem;
   color: var(--color-text-secondary);
@@ -361,21 +413,7 @@
   font-weight: 700;
 }
 
-/* ---------- Richtingpagina ---------- */
-
-.backLink {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.375rem;
-  min-height: 2.75rem;
-  color: var(--color-link);
-  font-weight: 700;
-  text-decoration: none;
-}
-
-.backLink:hover {
-  text-decoration: underline;
-}
+/* ---------- Vakgebied en functie ---------- */
 
 .directionHeader {
   margin-top: 0.5rem;
@@ -383,10 +421,26 @@
 
 .reasonBox {
   margin-top: 0.75rem;
-  padding: 0.625rem 0.875rem;
-  color: var(--color-match-text);
+  padding: 0.75rem 1rem;
   background: var(--color-match-bg);
   border-radius: var(--radius-md);
+}
+
+.reasonBox h2 {
+  color: var(--color-match-text);
+  font-size: var(--font-size-md);
+  font-weight: 700;
+}
+
+.reasonBox ul {
+  padding-left: 1.125rem;
+}
+
+.ctaNote {
+  flex: 1 1 18rem;
+  align-self: center;
+  color: var(--color-text-secondary);
+  font-size: var(--font-size-sm);
 }
 
 .headerActions {
@@ -398,7 +452,7 @@
 
 .infoGrid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(18rem, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(min(18rem, 100%), 1fr));
   gap: 1rem;
   margin-top: 1.5rem;
 }
@@ -420,11 +474,8 @@
   padding-left: 1.25rem;
 }
 
-.fitNote {
+.entryHelp {
   margin-top: 0.5rem;
-  color: var(--color-match-text);
-  font-size: var(--font-size-sm);
-  font-weight: 600;
 }
 
 .block {
@@ -439,47 +490,51 @@
 
 .roles {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(18rem, 1fr));
+  grid-template-columns: repeat(auto-fill, minmax(min(18rem, 100%), 1fr));
   gap: 0.75rem;
   padding: 0;
   list-style: none;
 }
 
-.role {
-  padding: 1rem;
-  background: var(--color-surface);
-  border: 1px solid var(--color-border);
-  border-radius: var(--radius-lg);
-}
-
-.role h3 {
-  font-size: var(--font-size-md);
-  font-weight: 700;
-}
-
-.role p {
-  margin-top: 0.25rem;
-  font-size: var(--font-size-sm);
-}
-
-.role dl {
-  margin: 0.5rem 0 0;
-  font-size: var(--font-size-sm);
-}
-
-.role dt {
-  margin-top: 0.375rem;
-  font-weight: 700;
-}
-
-.role dd {
-  margin: 0;
+.blockIntro {
+  margin: -0.5rem 0 0.75rem;
   color: var(--color-text-secondary);
+}
+
+.pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  padding: 0;
+  list-style: none;
+}
+
+.pill {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.75rem;
+  padding: 0 1rem;
+  color: var(--color-link);
+  font-size: var(--font-size-sm);
+  font-weight: 700;
+  text-decoration: none;
+  background: var(--color-surface);
+  border: 1px solid var(--color-border-card);
+  border-radius: var(--radius-pill);
+}
+
+.pill:hover {
+  background: var(--color-surface-muted);
+  border-color: var(--color-border-hover);
+}
+
+.alsoIn {
+  margin-top: 0.75rem;
 }
 
 .examples {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(19rem, 1fr));
+  grid-template-columns: repeat(auto-fill, minmax(min(19rem, 100%), 1fr));
   gap: 0.75rem;
   padding: 0;
   list-style: none;
@@ -496,16 +551,6 @@
 
 .searchRoute {
   text-align: center;
-}
-
-.homeAll {
-  margin-top: 0.75rem;
-  font-size: var(--font-size-sm);
-}
-
-.homeAll a {
-  color: var(--color-link);
-  font-weight: 700;
 }
 
 .hero {
@@ -615,7 +660,7 @@
   align-items: center;
   justify-content: center;
   min-height: 2.75rem;
-  padding: 0 1.25rem;
+  padding: 0.25rem 1.25rem;
   font-size: var(--font-size-md);
   font-weight: 700;
   text-align: center;
@@ -646,33 +691,87 @@
 }
 
 .primaryAction:focus-visible,
-.secondaryAction:focus-visible,
-.directionTile:focus-visible {
+.secondaryAction:focus-visible {
   outline: 2px solid var(--color-focus);
   outline-offset: 2px;
 }
 
-.directionGrid {
+.fieldGrid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(14rem, 1fr));
-  gap: 0.5rem;
+  grid-template-columns: repeat(auto-fill, minmax(min(15rem, 100%), 1fr));
+  gap: 0.75rem;
   padding: 0;
   list-style: none;
 }
 
-.directionTile {
+.panelNote {
+  margin-top: 1rem;
+  color: var(--color-text-secondary);
+  font-size: var(--font-size-sm);
+  text-align: center;
+}
+
+.panel .resume {
+  margin: 1rem 0 0;
+  text-align: center;
+}
+
+.panelMore {
+  margin-top: 1.25rem;
+  text-align: center;
+}
+
+/* Acht kaarten in twee kolommen: geen lege plek in het raster. */
+.panel .fieldGrid {
+  grid-template-columns: repeat(auto-fill, minmax(min(18rem, 100%), 1fr));
+}
+
+/* ---------- Alle vakgebieden ---------- */
+
+.catalogTools {
+  margin-top: 1.25rem;
+}
+
+.catalogTools form {
+  margin-left: 0;
+}
+
+.sectorField {
   display: block;
-  height: 100%;
-  padding: 0.75rem 1rem;
-  text-decoration: none;
+  max-width: 32rem;
+  margin-bottom: 0.75rem;
+}
+
+.sectorField span {
+  display: block;
+  margin-bottom: 0.375rem;
+  font-size: var(--font-size-sm);
+  font-weight: 700;
+}
+
+.sectorField select {
+  font-size: var(--font-size-md);
+  width: 100%;
+  height: 2.75rem;
+  padding: 0 0.75rem;
   background: var(--color-surface);
-  border: 1px solid var(--color-border-card);
+  border: 1px solid var(--color-border-field);
   border-radius: var(--radius-md);
 }
 
-.directionTile:hover {
-  border-color: var(--color-border-hover);
-  background: var(--color-surface-muted);
+.catalogStatus {
+  color: var(--color-text-secondary);
+  font-size: var(--font-size-sm);
+}
+
+.group {
+  margin-top: 1.5rem;
+}
+
+.groupTitle {
+  margin-bottom: 0.625rem;
+  font-size: var(--font-size-lg);
+  font-weight: 700;
 }
 
 @media (max-width: 720px) {
@@ -689,10 +788,43 @@
     padding: 1rem;
   }
 
-  .nav,
-  .navRight {
-    flex-direction: column-reverse;
-    align-items: stretch;
+  /* Alleen de naam van de huidige vraag past naast de nummers. */
+  .progressStep:not(.progressCurrent) .progressName {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+
+  .progressStep {
+    justify-content: center;
+  }
+
+  .progress {
+    grid-template-columns: repeat(5, auto);
+  }
+
+  .nav .linkButton {
+    order: 3;
+    width: 100%;
+    text-align: center;
+  }
+
+  .navNext {
+    flex: 1;
+    min-width: 9rem;
+  }
+
+  .answer {
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 0 1rem;
+    padding: 0.5rem 0;
+  }
+
+  .answer dt {
+    grid-column: 1 / -1;
   }
 
   .altList li {

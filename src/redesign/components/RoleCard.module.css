@@ -1,0 +1,46 @@
+.card {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  height: 100%;
+  padding: 1rem;
+  background: var(--color-surface);
+  border: 1px solid var(--color-border-card);
+  border-radius: var(--radius-lg);
+}
+
+.name {
+  margin-top: 0.375rem;
+  font-size: var(--font-size-md);
+  font-weight: 700;
+}
+
+.does {
+  margin-top: 0.125rem;
+  font-size: var(--font-size-sm);
+}
+
+.education {
+  margin: 0.5rem 0;
+  color: var(--color-text-secondary);
+  font-size: var(--font-size-sm);
+}
+
+.links {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0 1rem;
+  width: 100%;
+  margin-top: auto;
+  border-top: 1px solid var(--color-border);
+}
+
+.links a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.75rem;
+  color: var(--color-link);
+  font-size: var(--font-size-sm);
+  font-weight: 700;
+}

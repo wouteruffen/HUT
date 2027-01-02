@@ -1,5 +1,5 @@
-import type { ReactNode } from 'react';
-import { Link, Outlet, useLocation } from 'react-router-dom';
+import { useLayoutEffect, type ReactNode } from 'react';
+import { Link, Outlet, useLocation, useNavigationType } from 'react-router-dom';
 import { SavedJobsProvider } from '../../context/SavedJobsContext';
 import { NOT_AVAILABLE_MESSAGE, useToast } from '../../context/ToastContext';
 import { Logo } from '../../components/layout/Logo';
@@ -12,6 +12,7 @@ import styles from './RedesignLayout.module.css';
 
 /** Alle redesignroutes delen deze provider; opgeslagen vacatures staan los van het origineel. */
 export function RedesignRoot() {
+  useNewPage();
   return (
     <SavedJobsProvider storageKey="hut-prototype:redesign:saved-jobs">
       <Outlet />
@@ -19,9 +20,25 @@ export function RedesignRoot() {
   );
 }
 
+/**
+ * Een nieuwe pagina begint bovenaan, met de focus op de inhoud: met Tab ga je daarna langs de nieuwe
+ * pagina in plaats van verder vanaf de oude link. Bij de terugknop herstelt de browser zelf de plek, en
+ * de resultatenpagina scrolt zelf naar de laatst bekeken vacature.
+ */
+function useNewPage() {
+  const { pathname, search } = useLocation();
+  const navigationType = useNavigationType();
+  const page = `${pathname}?${new URLSearchParams(search).get('id') ?? ''}`;
+  useLayoutEffect(() => {
+    if (navigationType === 'POP') return;
+    document.getElementById('hoofdinhoud')?.focus({ preventScroll: true });
+    if (pathname !== R_ROUTES.results) window.scrollTo({ top: 0 });
+  }, [page]);
+}
+
 const NAV_ITEMS: { label: string; to?: string; activeOn?: string[] }[] = [
   { label: 'Vacatures zoeken', to: R_ROUTES.home, activeOn: [R_ROUTES.home, R_ROUTES.results, R_ROUTES.vacancy] },
-  { label: 'Ontdek wat bij je past', to: R_ROUTES.explore, activeOn: [R_ROUTES.explore, R_ROUTES.direction] },
+  { label: 'Ontdek wat bij je past', to: R_ROUTES.explore, activeOn: [R_ROUTES.explore, R_ROUTES.direction, R_ROUTES.role, R_ROUTES.catalog] },
   { label: 'Bedrijfsreviews', to: R_ROUTES.companies, activeOn: [R_ROUTES.companies] },
   { label: 'Salarischeck', to: R_ROUTES.salaries, activeOn: [R_ROUTES.salaries] },
 ];

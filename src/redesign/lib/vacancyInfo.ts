@@ -1,8 +1,9 @@
 import type { JobType, Vacancy } from '../../types/vacancy';
 import { formatLocation, formatSalary } from '../../lib/format';
 import { EXPERIENCE_LABELS, JOB_TYPE_LABELS } from '../../lib/labels';
-import { getDirection, type Direction, type RoleProfile } from '../data/directions';
-import { VACANCY_EXPLORATION } from '../data/vacancyExploration';
+import { getRole, type Direction, type RoleProfile } from '../data/directions';
+import { getSector, type Sector } from '../data/sectors';
+import { VACANCY_EXPLORATION } from '../data/vacancies';
 
 /** Tekst voor ontbrekende informatie (R06). */
 export const NOT_MENTIONED = 'Niet vermeld';
@@ -59,16 +60,26 @@ export function comparableFields(v: Vacancy): { label: string; value: string; mi
 
 export interface VacancyContext {
   direction: Direction;
-  role?: RoleProfile;
+  role: RoleProfile;
+  sector: Sector;
 }
 
 export function getVacancyContext(v: Pick<Vacancy, 'id'>): VacancyContext | undefined {
   const meta = VACANCY_EXPLORATION[v.id];
-  const direction = getDirection(meta?.direction);
-  if (!meta || !direction) return undefined;
-  return { direction, role: direction.roles.find((r) => r.id === meta.role) };
+  const entry = getRole(meta?.role);
+  const sector = getSector(meta?.sector);
+  if (!entry || !sector) return undefined;
+  return { ...entry, sector };
 }
 
 export function directionOf(v: Pick<Vacancy, 'id'>): string | undefined {
-  return VACANCY_EXPLORATION[v.id]?.direction;
+  return getVacancyContext(v)?.direction.id;
+}
+
+export function roleOf(v: Pick<Vacancy, 'id'>): string | undefined {
+  return VACANCY_EXPLORATION[v.id]?.role;
+}
+
+export function sectorOf(v: Pick<Vacancy, 'id'>): string | undefined {
+  return VACANCY_EXPLORATION[v.id]?.sector;
 }

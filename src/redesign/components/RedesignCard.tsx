@@ -62,7 +62,9 @@ export function RedesignCard({ vacancy, href, selected = false, saved = false, h
       </p>
       <p className={styles.summary}>{workSummary(vacancy)}</p>
       <VacancyFields vacancy={vacancy} compact />
-      {context && <p className={styles.direction}>Richting: {context.direction.name}</p>}
+      {context && <p className={styles.direction}>
+          Vakgebied: {context.direction.name} · Sector: {context.sector.name}
+        </p>}
       {vacancy.sponsored && <p className={styles.sponsored}>Advertentie</p>}
       <button
         type="button"

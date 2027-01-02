@@ -27,13 +27,16 @@ One dev server serves both versions:
   back. The browser back button returns from a version to the choice screen and vice versa. The old
   `/vergelijk` URL redirects to `/`.
 - **Original (baseline)**: `http://localhost:5173/origineel` – signed-out Indeed start page (“Je volgende baan begint hier”); the signed-in “Vacatures voor jou” page moved to `/voor-jou`.
-- **Redesign**: `http://localhost:5173/redesign` – adds *Ontdek wat bij je past* (explore without a job title),
+- **Redesign**: `http://localhost:5173/redesign` – adds *Ontdek wat bij je past* (five optional questions, then
+  suggested fields with reasons), *Kies direct een vakgebied* (25 fields and 126 example roles, `/redesign/vakgebieden`),
   visible filters (Locatie, Afstand, Uren per week, Dienstverband), active choices with a “what changed” note,
   comparable vacancy fields and a recovery panel for zero results. *Bedrijfsreviews* (`/redesign/bedrijfsreviews`)
   and *Salarischeck* (`/redesign/salarischeck`) are rebuilt from Indeed screenshots, not redesigned yet.
 
 Each version keeps its own search, filters, selected vacancy and saved jobs. Redesign code lives in `src/redesign/`;
-see [docs/redesign.md](docs/redesign.md) for requirements, decisions, added demo content and limitations.
+see [docs/redesign.md](docs/redesign.md) for requirements, decisions, added demo content and limitations, and
+[docs/evaluatie.md](docs/evaluatie.md) for the evaluation checklist. The redesign adds 85 fictional vacancies of its own
+(`src/redesign/data/extraVacancies.ts`) to the 67 shared ones.
 
 ## Page states
 

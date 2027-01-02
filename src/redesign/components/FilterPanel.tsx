@@ -1,10 +1,11 @@
 import { useEffect, useId, useState, type FormEvent, type ReactNode } from 'react';
 import { CITIES, PROVINCES } from '../../data/locations';
-import { resolveLocation } from '../../lib/search';
+import { resolveLocation, type FacetOption } from '../../lib/search';
 import { formatNumber } from '../../lib/format';
 import { Icon } from '../../components/common/Icon';
 import { useMediaQuery } from '../../hooks/useMediaQuery';
 import { SPLIT_VIEW_MEDIA_QUERY } from '../../config/search';
+import { getDirection } from '../data/directions';
 import { MORE_FILTER_IDS, R_FILTERS, type RFilterId } from '../lib/filters';
 import type { RFacets } from '../lib/search';
 import type { RedesignState } from '../lib/state';
@@ -27,7 +28,9 @@ interface FilterPanelProps {
 export function FilterPanel({ state, facets, activeCount, onLocation, onRadius, onToggle, onSetSingle }: FilterPanelProps) {
   const wide = useMediaQuery(SPLIT_VIEW_MEDIA_QUERY);
   const [openOnNarrow, setOpenOnNarrow] = useState(false);
-  const moreActive = MORE_FILTER_IDS.filter((id) => (state.filters[id]?.length ?? 0) > 0).length + (state.filters.direction ? 1 : 0);
+  const moreActive = MORE_FILTER_IDS.filter((id) => (state.filters[id]?.length ?? 0) > 0).length + (state.filters.direction ? 1 : 0) + (state.filters.role ? 1 : 0);
+  // Functies kies je binnen een vakgebied; een lijst met alle functies zou te lang zijn.
+  const fieldRoles = getDirection(state.filters.direction?.[0])?.roles.map((r) => r.id);
   const [showMore, setShowMore] = useState(moreActive > 0);
   const panelId = useId();
   const moreId = useId();
@@ -102,8 +105,17 @@ export function FilterPanel({ state, facets, activeCount, onLocation, onRadius, 
 
           {showMore && (
             <div className={styles.more} id={moreId}>
-              {(['direction', ...MORE_FILTER_IDS] as RFilterId[]).map((id) => (
-                <SelectFilter key={id} id={id} facets={facets} value={state.filters[id]?.[0]} onChange={(v) => onSetSingle(id, v)} />
+              <SelectFilter id="direction" options={facets.direction} value={state.filters.direction?.[0]} onChange={(v) => onSetSingle('direction', v)} />
+              {fieldRoles && (
+                <SelectFilter
+                  id="role"
+                  options={facets.role.filter((o) => fieldRoles.includes(o.value))}
+                  value={state.filters.role?.[0]}
+                  onChange={(v) => onSetSingle('role', v)}
+                />
+              )}
+              {MORE_FILTER_IDS.map((id) => (
+                <SelectFilter key={id} id={id} options={facets[id]} value={state.filters[id]?.[0]} onChange={(v) => onSetSingle(id, v)} />
               ))}
             </div>
           )}
@@ -117,7 +129,7 @@ export function FilterPanel({ state, facets, activeCount, onLocation, onRadius, 
 
 const LOCATION_SUGGESTIONS = [...new Set(['Op afstand', ...CITIES.map((c) => c.name), ...PROVINCES])];
 
-function LocationField({ value, onApply }: { value: string; onApply: (v: string) => void }) {
+export function LocationField({ value, onApply }: { value: string; onApply: (v: string) => void }) {
   const [draft, setDraft] = useState(value);
   useEffect(() => {
     setDraft(value);
@@ -169,7 +181,11 @@ function LocationField({ value, onApply }: { value: string; onApply: (v: string)
         ))}
       </datalist>
       <p className={styles.hint} id={`${id}-hint`}>
-        {value ? 'Wijzig en druk op Enter.' : 'Leeg = heel Nederland.'}
+        {resolveLocation(value).kind === 'unknown'
+          ? `We kennen ‘${value}’ niet. Kies een plaats of provincie uit de lijst.`
+          : value
+            ? 'Wijzig en druk op Enter.'
+            : 'Leeg = heel Nederland.'}
       </p>
     </form>
   );
@@ -177,7 +193,7 @@ function LocationField({ value, onApply }: { value: string; onApply: (v: string)
 
 /* ---------- Afstand ---------- */
 
-function RadiusField({ state, facets, onRadius }: { state: RedesignState; facets: RFacets; onRadius: (km: number) => void }) {
+export function RadiusField({ state, facets, onRadius }: { state: RedesignState; facets: RFacets; onRadius: (km: number) => void }) {
   const id = useId();
   const location = resolveLocation(state.location);
   const enabled = location.kind === 'city';
@@ -227,7 +243,7 @@ interface ChipGroupProps {
   extra?: ReactNode;
 }
 
-function ChipGroup({ id, facets, selected, onToggle, hint, highlight = false, extra }: ChipGroupProps) {
+export function ChipGroup({ id, facets, selected, onToggle, hint, highlight = false, extra }: ChipGroupProps) {
   const def = R_FILTERS[id];
   const hintId = useId();
   return (
@@ -269,12 +285,12 @@ function ChipGroup({ id, facets, selected, onToggle, hint, highlight = false, ex
 
 function SelectFilter({
   id,
-  facets,
+  options,
   value,
   onChange,
 }: {
   id: RFilterId;
-  facets: RFacets;
+  options: FacetOption[];
   value: string | undefined;
   onChange: (v: string | undefined) => void;
 }) {
@@ -291,7 +307,7 @@ function SelectFilter({
         onChange={(e) => onChange(e.target.value || undefined)}
       >
         <option value="">Alle</option>
-        {facets[id].map((o) => (
+        {options.map((o) => (
           <option key={o.value} value={o.value}>
             {o.label} ({formatNumber(o.count)})
           </option>

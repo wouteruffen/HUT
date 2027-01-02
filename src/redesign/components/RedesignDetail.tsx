@@ -6,8 +6,10 @@ import { VacancyDescription } from '../../components/vacancy/detail/VacancyDescr
 import { formatPosted } from '../../lib/format';
 import { getDirection, type DirectionId } from '../data/directions';
 import { ACTIVITY_SHORT } from '../data/explore';
+import { getEntry } from '../data/entry';
 import { educationFitText } from '../lib/education';
-import { directionUrl, hasPrefs, type ExplorePrefs } from '../lib/state';
+import { directionUrl, hasPrefs, roleUrl, type ExplorePrefs, type Journey } from '../lib/state';
+import { quoteList } from '../lib/suggest';
 import { NOT_MENTIONED, educationLabel, experienceLabel, getVacancyContext } from '../lib/vacancyInfo';
 import { VacancyFields } from './VacancyFields';
 import styles from './RedesignDetail.module.css';
@@ -18,13 +20,15 @@ interface RedesignDetailProps {
   titleHref?: string;
   saved: boolean;
   prefs: ExplorePrefs;
-  /** Link naar vacatures in een andere richting (met behoud van de praktische filters). */
+  /** Antwoorden en praktische voorkeuren, voor links naar uitleg. */
+  journey: Journey;
+  /** Link naar vacatures in een ander vakgebied (met behoud van de praktische filters). */
   relatedHref: (id: DirectionId) => string;
   onApply: (v: Vacancy) => void;
   onToggleSave: (v: Vacancy) => void;
 }
 
-export function RedesignDetail({ vacancy, variant, titleHref, saved, prefs, relatedHref, onApply, onToggleSave }: RedesignDetailProps) {
+export function RedesignDetail({ vacancy, variant, titleHref, saved, prefs, journey, relatedHref, onApply, onToggleSave }: RedesignDetailProps) {
   const Heading = variant === 'page' ? 'h1' : 'h2';
   const context = getVacancyContext(vacancy);
   const direction = context?.direction;
@@ -109,12 +113,16 @@ export function RedesignDetail({ vacancy, variant, titleHref, saved, prefs, rela
               <li key={p}>{p}</li>
             ))}
           </ul>
-          {role && <p className={styles.note}>Gebruikelijk voor deze functie: {role.education}</p>}
+          {role && (
+            <p className={styles.note}>
+              In het algemeen voor deze functie: {getEntry(role.entry).label.toLowerCase()}. {role.education}
+            </p>
+          )}
 
           {role && (
             <>
               <h4>Verschil met verwante functies</h4>
-              <p>{role.differs}</p>
+              {role.differs && <p>{role.differs}</p>}
               {otherRoles.length > 0 && (
                 <ul className={styles.roles}>
                   {otherRoles.map((r) => (
@@ -128,8 +136,12 @@ export function RedesignDetail({ vacancy, variant, titleHref, saved, prefs, rela
           )}
           {direction && (
             <p className={styles.directionLink}>
-              Hoort bij de richting <strong>{direction.name}</strong>.{' '}
-              <Link to={directionUrl(direction.id, prefs)}>Bekijk deze richting</Link>
+              {context && (
+                <>
+                  <Link to={roleUrl(context.role.id, journey)}>Meer over de functie {context.role.name}</Link>.{' '}
+                </>
+              )}
+              Vakgebied: <Link to={directionUrl(direction.id, journey)}>{direction.name}</Link>. Sector: {context?.sector.name}.
             </p>
           )}
         </div>
@@ -143,12 +155,12 @@ export function RedesignDetail({ vacancy, variant, titleHref, saved, prefs, rela
                 {matchedActivities.length > 0 ? (
                   <>
                     <Icon name="check" size={18} className={styles.fitYes} />
-                    Je doet graag {matchedActivities.map((a) => ACTIVITY_SHORT[a]).join(' en ')}; dat komt in deze richting veel voor.
+                    Je doet graag {quoteList(matchedActivities.map((a) => ACTIVITY_SHORT[a]))}; dat komt in dit vakgebied vaak voor.
                   </>
                 ) : (
                   <>
                     <Icon name="close" size={18} className={styles.fitNo} />
-                    De activiteiten die je koos komen in deze richting minder voor.
+                    De activiteiten die je koos, komen in dit vakgebied minder voor.
                   </>
                 )}
               </li>

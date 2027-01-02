@@ -1,15 +1,26 @@
 import type { JobType, Vacancy } from '../../types/vacancy';
 import { FILTERS, RADIUS, type FilterOption } from '../../config/filters';
 import { JOB_TYPE_LABELS } from '../../lib/labels';
-import { DIRECTIONS } from '../data/directions';
-import { CONTRACT_TYPES, directionOf } from './vacancyInfo';
+import { DIRECTIONS, ROLES } from '../data/directions';
+import { SECTORS } from '../data/sectors';
+import { CONTRACT_TYPES, directionOf, roleOf, sectorOf } from './vacancyInfo';
 
 /**
  * Filters van het redesign. Hergebruikt de matchlogica van de originele filters
- * (salaris, werkplek, ervaring, datum) en voegt "Richting" en "Uren per week" toe.
+ * (salaris, werkplek, ervaring, datum) en voegt "Vakgebied", "Functie", "Sector" en "Uren per week" toe.
  * "Dienstverband" bevat alleen contractsoorten; fulltime/parttime valt onder uren.
  */
-export type RFilterId = 'direction' | 'contract' | 'internship' | 'hours' | 'salary' | 'workplace' | 'experience' | 'datePosted';
+export type RFilterId =
+  | 'direction'
+  | 'role'
+  | 'sector'
+  | 'contract'
+  | 'internship'
+  | 'hours'
+  | 'salary'
+  | 'workplace'
+  | 'experience'
+  | 'datePosted';
 
 export interface RFilterDef {
   id: RFilterId;
@@ -56,11 +67,27 @@ const fromOriginal = (id: keyof typeof FILTERS) => ({
 export const R_FILTERS: Record<RFilterId, RFilterDef> = {
   direction: {
     id: 'direction',
-    label: 'Richting',
+    label: 'Vakgebied',
     param: 'richting',
     selection: 'single',
     options: DIRECTIONS.map((d) => ({ value: d.id, label: d.name })),
     matches: (v, value) => directionOf(v) === value,
+  },
+  role: {
+    id: 'role',
+    label: 'Functie',
+    param: 'functie',
+    selection: 'single',
+    options: ROLES.map(({ role }) => ({ value: role.id, label: role.name })),
+    matches: (v, value) => roleOf(v) === value,
+  },
+  sector: {
+    id: 'sector',
+    label: 'Sector',
+    param: 'sector',
+    selection: 'single',
+    options: SECTORS.map((s) => ({ value: s.id, label: s.name })),
+    matches: (v, value) => sectorOf(v) === value,
   },
   contract: {
     id: 'contract',
@@ -98,7 +125,7 @@ export const R_FILTERS: Record<RFilterId, RFilterDef> = {
 export const R_FILTER_IDS = Object.keys(R_FILTERS) as RFilterId[];
 
 /** Filters onder "Meer filters". */
-export const MORE_FILTER_IDS: RFilterId[] = ['salary', 'workplace', 'experience', 'datePosted'];
+export const MORE_FILTER_IDS: RFilterId[] = ['sector', 'salary', 'workplace', 'experience', 'datePosted'];
 
 export function optionLabel(id: RFilterId, value: string): string {
   return R_FILTERS[id].options.find((o) => o.value === value)?.label ?? value;

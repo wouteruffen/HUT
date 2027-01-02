@@ -1,8 +1,8 @@
-import { SEARCH_SUGGESTIONS } from '../../data/searchSuggestions';
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import type { Vacancy } from '../../types/vacancy';
-import { VACANCIES } from '../../data/vacancies';
+import { R_SEARCH_SUGGESTIONS } from '../data/searchSuggestions';
+import { R_VACANCIES } from '../data/vacancies';
 import { PAGE_SIZE, SPLIT_VIEW_MEDIA_QUERY } from '../../config/search';
 import { useMediaQuery } from '../../hooks/useMediaQuery';
 import { useVacancyActions } from '../../hooks/useVacancyActions';
@@ -11,7 +11,7 @@ import { SearchBar } from '../../components/search/SearchBar';
 import { SplitView } from '../../components/layout/SplitView';
 import { VacancyPane } from '../../components/results/VacancyPane';
 import { Pagination } from '../../components/results/Pagination';
-import { getDirection, type DirectionId } from '../data/directions';
+import { getDirection, getRole, type DirectionId } from '../data/directions';
 import { RedesignLayout } from '../components/RedesignLayout';
 import { FilterPanel } from '../components/FilterPanel';
 import { ResultsSummary } from '../components/ResultsSummary';
@@ -36,6 +36,7 @@ import {
 } from '../lib/search';
 import {
   countActiveChoices,
+  practicalOf,
   resultsUrl,
   vacancyUrl,
   withDirection,
@@ -64,31 +65,32 @@ export function RedesignSearchPage() {
   const splitView = useMediaQuery(SPLIT_VIEW_MEDIA_QUERY);
   const actions = useVacancyActions();
 
-  const { results, base, location } = useMemo(() => searchRedesign(VACANCIES, state), [state]);
-  const facets = useMemo(() => computeRFacets(VACANCIES, state, base), [state, base]);
+  const { results, base, location } = useMemo(() => searchRedesign(R_VACANCIES, state), [state]);
+  const facets = useMemo(() => computeRFacets(R_VACANCIES, state, base), [state, base]);
   const choices = useMemo(() => activeChoices(state), [state]);
   const direction = getDirection(state.filters.direction?.[0]);
+  const role = getRole(state.filters.role?.[0])?.role;
 
   const pageCount = Math.max(1, Math.ceil(results.length / PAGE_SIZE));
   const page = Math.min(state.page, pageCount);
   const pageItems = results.slice((page - 1) * PAGE_SIZE, page * PAGE_SIZE);
   const selected = pageItems.find((v) => v.id === state.selectedId) ?? pageItems[0];
-  const recovery = useMemo(() => (results.length === 0 ? recoveryActions(VACANCIES, state) : []), [results.length, state]);
+  const recovery = useMemo(() => (results.length === 0 ? recoveryActions(R_VACANCIES, state) : []), [results.length, state]);
 
   const altTerms = useMemo(
-    () => (state.query && results.length <= FEW_RESULTS ? alternativeTerms(VACANCIES, state, results.length) : []),
+    () => (state.query && results.length <= FEW_RESULTS ? alternativeTerms(R_VACANCIES, state, results.length) : []),
     [state, results.length],
   );
 
   const heading = [
-    state.query ? `voor ‘${state.query}’` : direction ? undefined : 'alle vacatures',
-    direction ? `in de richting ${direction.name}` : undefined,
+    state.query ? `voor ‘${state.query}’` : direction ? undefined : 'alle vakgebieden',
+    role ? `voor de functie ${role.name}` : direction ? `in ${direction.name}` : undefined,
     state.location ? `in of rond ${state.location}` : undefined,
   ]
     .filter(Boolean)
     .join(' ');
 
-  useDocumentTitle(`${state.query || direction?.name || 'Vacatures'}${state.location ? ` in ${state.location}` : ''}`, REDESIGN_TITLE_SUFFIX);
+  useDocumentTitle(`${state.query || role?.name || direction?.name || 'Vacatures'}${state.location ? ` in ${state.location}` : ''}`, REDESIGN_TITLE_SUFFIX);
 
   /* ----- R05: wat is er veranderd? ----- */
   const previous = useRef<{ key: string; state: RedesignState; total: number } | null>(null);
@@ -153,7 +155,7 @@ export function RedesignSearchPage() {
       <div className={styles.searchArea}>
         <div className={styles.container}>
           <SearchBar
-            suggestions={SEARCH_SUGGESTIONS}
+            suggestions={R_SEARCH_SUGGESTIONS}
             key={`${state.query}|${state.location}`}
             initialQuery={state.query}
             initialLocation={state.location}
@@ -164,9 +166,8 @@ export function RedesignSearchPage() {
 
       <div className={styles.container}>
         <DirectionContext
-          direction={direction}
-          prefs={state.prefs}
-          vacancies={VACANCIES}
+          state={state}
+          vacancies={R_VACANCIES}
           base={base}
           onSwitchDirection={switchDirection}
           onSearchTerm={(term) => apply(withQuery(withDirection(state, undefined), term, state.location))}
@@ -248,6 +249,7 @@ export function RedesignSearchPage() {
                       titleHref={vacancyUrl(state, selected.id)}
                       saved={actions.isSaved(selected.id)}
                       prefs={state.prefs}
+                      journey={{ prefs: state.prefs, practical: practicalOf(state) }}
                       relatedHref={(id) => resultsUrl(withDirection(state, id))}
                       onApply={actions.apply}
                       onToggleSave={actions.toggleSave}

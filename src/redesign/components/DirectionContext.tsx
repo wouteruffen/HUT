@@ -1,15 +1,25 @@
 import { Link } from 'react-router-dom';
 import type { Vacancy } from '../../types/vacancy';
-import { getDirection, type Direction, type DirectionId } from '../data/directions';
+import { getDirection, getRole, type DirectionId } from '../data/directions';
+import { getEntry } from '../data/entry';
+import { findExactRole } from '../lib/catalog';
 import { describeDirection } from '../lib/suggest';
-import { directionUrl, exploreUrl, hasPrefs, type ExplorePrefs } from '../lib/state';
+import {
+  directionUrl,
+  exploreUrl,
+  hasPrefs,
+  practicalOf,
+  resultsUrl,
+  roleUrl,
+  withRole,
+  type RedesignState,
+} from '../lib/state';
 import { directionOf } from '../lib/vacancyInfo';
 import styles from './DirectionContext.module.css';
 
 interface DirectionContextProps {
-  direction?: Direction;
-  prefs: ExplorePrefs;
-  /** Alle vacatures (voor de uitleg) en de huidige basisresultaten (voor verwante richtingen). */
+  state: RedesignState;
+  /** Alle vacatures (voor de uitleg) en de huidige basisresultaten (voor verwante vakgebieden). */
   vacancies: Vacancy[];
   base: Vacancy[];
   onSwitchDirection: (id: DirectionId | undefined) => void;
@@ -17,12 +27,18 @@ interface DirectionContextProps {
 }
 
 /**
- * Boven de resultaten: welke richting je bekijkt en waarom, plus alternatieven met het
- * verschil (R02, R03). Zonder richting: een uitnodiging om te verkennen.
+ * Boven de resultaten: welk vakgebied of welke functie je bekijkt en waarom, plus alternatieven met
+ * het verschil (R02, R03). Zonder vakgebied: uitleg over de gezochte functie of een uitnodiging om te verkennen.
  */
-export function DirectionContext({ direction, prefs, vacancies, base, onSwitchDirection, onSearchTerm }: DirectionContextProps) {
+export function DirectionContext({ state, vacancies, base, onSwitchDirection, onSearchTerm }: DirectionContextProps) {
+  const { prefs } = state;
+  const journey = { prefs, practical: practicalOf(state) };
+  const direction = getDirection(state.filters.direction?.[0]);
+  const role = getRole(state.filters.role?.[0])?.role;
+
   if (!direction) {
-    // Direct zoeken: toon richtingen die in de huidige resultaten voorkomen.
+    const searched = findExactRole(state.query);
+    // Direct zoeken: toon vakgebieden die in de huidige resultaten voorkomen.
     const counts = new Map<string, number>();
     for (const v of base) {
       const id = directionOf(v);
@@ -31,15 +47,24 @@ export function DirectionContext({ direction, prefs, vacancies, base, onSwitchDi
     const top = [...counts.entries()].sort((a, b) => b[1] - a[1]).slice(0, 4);
     return (
       <aside className={styles.box} aria-label="Verkennen">
-        <p className={styles.lead}>
-          Weet je nog niet precies welke functie je zoekt?{' '}
-          <Link to={exploreUrl(prefs)} className={styles.strongLink}>
-            Ontdek wat bij je past
-          </Link>
-        </p>
+        {searched ? (
+          <p className={styles.lead}>
+            <strong>{searched.role.name}:</strong> {searched.role.does}{' '}
+            <Link to={roleUrl(searched.role.id, journey)} className={styles.strongLink}>
+              Meer over deze functie
+            </Link>
+          </p>
+        ) : (
+          <p className={styles.lead}>
+            Weet je nog niet precies welke functie je zoekt?{' '}
+            <Link to={exploreUrl(prefs, journey.practical)} className={styles.strongLink}>
+              Ontdek wat bij je past
+            </Link>
+          </p>
+        )}
         {top.length > 1 && (
           <div className={styles.row}>
-            <span className={styles.rowLabel}>Of beperk tot een richting:</span>
+            <span className={styles.rowLabel}>Beperk tot een vakgebied:</span>
             <ul className={styles.pills}>
               {top.map(([id, n]) => (
                 <li key={id}>
@@ -57,27 +82,40 @@ export function DirectionContext({ direction, prefs, vacancies, base, onSwitchDi
 
   const suggestion = describeDirection(direction, prefs, vacancies);
   return (
-    <aside className={`${styles.box} ${styles.active}`} aria-label={`Richting ${direction.name}`}>
+    <aside className={styles.box} aria-label={role ? `Functie ${role.name}` : `Vakgebied ${direction.name}`}>
       <div className={styles.headRow}>
         <div>
-          <p className={styles.eyebrow}>Je bekijkt de richting</p>
-          <h2 className={styles.name}>{direction.name}</h2>
+          <p className={styles.eyebrow}>{role ? `Functie in ${direction.name}` : 'Vakgebied'}</p>
+          <h2 className={styles.name}>{role ? role.name : direction.name}</h2>
         </div>
         <div className={styles.links}>
-          <Link to={directionUrl(direction.id, prefs)}>Wat houdt deze richting in?</Link>
-          <Link to={exploreUrl(prefs)}>{hasPrefs(prefs) ? 'Pas je voorkeuren aan' : 'Ontdek wat bij je past'}</Link>
+          {role ? (
+            <>
+              <Link to={roleUrl(role.id, journey)}>Meer over deze functie</Link>
+              <Link to={resultsUrl(withRole(state, undefined))}>Alle functies in dit vakgebied</Link>
+            </>
+          ) : (
+            <Link to={directionUrl(direction.id, journey)}>Meer over dit vakgebied</Link>
+          )}
+          <Link to={exploreUrl(prefs, journey.practical)}>{hasPrefs(prefs) ? 'Terug naar je suggesties' : 'Ontdek wat bij je past'}</Link>
         </div>
       </div>
-      <p className={styles.summary}>{direction.summary}</p>
-      {suggestion.reasons.length > 0 && (
+      <p className={styles.summary}>{role ? role.does : direction.summary}</p>
+      {role && (
         <p className={styles.reasons}>
-          <strong>Waarom deze richting: </strong>
+          <strong>{getEntry(role.entry).label}: </strong>
+          {role.education}
+        </p>
+      )}
+      {!role && suggestion.reasons.length > 0 && (
+        <p className={styles.reasons}>
+          <strong>Waarom je dit ziet: </strong>
           {suggestion.reasons.join(' ')}
         </p>
       )}
 
       <details className={styles.alternatives}>
-        <summary>Past dit niet? Bekijk een andere richting of zoekterm</summary>
+        <summary>Past dit niet? Bekijk een ander vakgebied of een andere zoekterm</summary>
         <ul className={styles.related}>
           {direction.related.map((r) => {
             const other = getDirection(r.id);
@@ -89,7 +127,7 @@ export function DirectionContext({ direction, prefs, vacancies, base, onSwitchDi
                   <span className={styles.relatedDiff}>Verschil: {r.difference}</span>
                 </div>
                 <button type="button" className={styles.switch} onClick={() => onSwitchDirection(r.id)}>
-                  Bekijk vacatures
+                  Bekijk vacatures<span className="visually-hidden"> in {other.name}</span>
                 </button>
               </li>
             );
@@ -98,7 +136,7 @@ export function DirectionContext({ direction, prefs, vacancies, base, onSwitchDi
         <div className={styles.row}>
           <span className={styles.rowLabel}>Zoek in plaats daarvan op:</span>
           <ul className={styles.pills}>
-            {direction.searchTerms.map((t) => (
+            {(role ? role.terms : direction.searchTerms).map((t) => (
               <li key={t}>
                 <button type="button" className={styles.pill} onClick={() => onSearchTerm(t)}>
                   {t}
@@ -108,7 +146,7 @@ export function DirectionContext({ direction, prefs, vacancies, base, onSwitchDi
           </ul>
         </div>
         <button type="button" className={styles.linkButton} onClick={() => onSwitchDirection(undefined)}>
-          Richting loslaten en alle vacatures tonen
+          Alle vakgebieden tonen
         </button>
       </details>
     </aside>
